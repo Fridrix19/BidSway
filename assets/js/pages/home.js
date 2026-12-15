@@ -5,7 +5,7 @@ const motion = window.MOTION;
 
 // team: halftone cover, colour on hover
 const team = [['Рыжая', 'Аффилейт-менеджер', '02-affiliate-f', 'agent-02'], ['Улыбка', 'Бизнес-девелопер', '04-bizdev-m', 'agent-04'], ['Кремень', 'Сеньор-менеджер', '03-senior-f', ''], ['Пиксель', 'Техник', '06-tech-m', ''], ['Связь', 'Саппорт', '07-support-f', 'agent-07']];
-$('#teamGrid').innerHTML = team.map(([n, r, c, h]) => `<div class="mem">${h ? `<img src="/assets/img/ht/${h}.webp" alt=""><img class="c" src="/assets/img/cast/${c}-01.webp" alt="">` : `<img src="/assets/img/cast/${c}-01.webp" alt="" class="gray"><img class="c" src="/assets/img/cast/${c}-01.webp" alt="">`}<div class="lab"><b>${n}</b><span>${r}</span><em>Написать в Telegram →</em></div><a href="/team/#${(TEAM.find(t => t.code === n) || {}).id || ''}" aria-label="Агент ${n}, ${r}"></a></div>`).join('');
+$('#teamGrid').innerHTML = team.map(([n, r, c, h]) => `<div class="mem">${h ? `<img src="${BS_ROOT}assets/img/ht/${h}.webp" alt=""><img class="c" src="${BS_ROOT}assets/img/cast/${c}-01.webp" alt="">` : `<img src="${BS_ROOT}assets/img/cast/${c}-01.webp" alt="" class="gray"><img class="c" src="${BS_ROOT}assets/img/cast/${c}-01.webp" alt="">`}<div class="lab"><b>${n}</b><span>${r}</span><em>Написать в Telegram →</em></div><a href="${BS_ROOT}team/#${(TEAM.find(t => t.code === n) || {}).id || ''}" aria-label="Агент ${n}, ${r}"></a></div>`).join('');
 
 // offers: six on the home page, all of them on /offers/
 const offers = OFFERS.slice(0, 6);
@@ -45,9 +45,9 @@ calc();
 // stickers: a still picture right away, the animation replaces it once it has loaded
 // (opened from disk, offline or on a failed request the still stays)
 document.querySelectorAll('[data-lottie]').forEach(el => {
-  el.innerHTML = `<img class="lot-still" src="/assets/img/st/${el.dataset.lottie}-01.webp" alt="">`;
+  el.innerHTML = `<img class="lot-still" src="${BS_ROOT}assets/img/st/${el.dataset.lottie}-01.webp" alt="">`;
   if (!window.lottie || location.protocol === 'file:') return;
-  el._a = lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: false, path: '/assets/lottie/' + el.dataset.lottie + '.json' });
+  el._a = lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: false, path: BS_ROOT + 'assets/lottie/' + el.dataset.lottie + '.json' });
   el._a.addEventListener('DOMLoaded', () => { const i = el.querySelector('.lot-still'); if (i) i.remove(); });
   el._a.addEventListener('data_failed', () => { el.querySelectorAll('svg').forEach(x => x.remove()); });
 });

@@ -70,7 +70,7 @@ function openDossier(no, push = true) {
       <div><span>KPI</span><b>${o.kpi}</b></div><div><span>Выплаты</span><b>Каждую неделю</b></div><div><span>ГЕО</span><b>${o.country}</b></div></div>
     <h4>Источники трафика</h4><div class="src">${o.traf.map(s => `<span>${s}</span>`).join('')}${banned.map(s => `<span class="no" title="Не принимается">${s}</span>`).join('')}</div>
     <p class="note">Мотивированный трафик и&nbsp;брендовый контекст запрещены. Креативы, связки и&nbsp;прелендинги выдаёт агент. Ставка выше обсуждается: <span class="redact" tabindex="0" role="button" title="Рассекретить">при объёме от&nbsp;100&nbsp;FTD в&nbsp;неделю</span>.</p>
-    <div class="acts"><a class="btn btn--red" href="/#join">Взять задание</a><a class="alt" href="/#calc">Посчитать доход</a></div>`;
+    <div class="acts"><a class="btn btn--red" href="${BS_ROOT}#join">Взять задание</a><a class="alt" href="${BS_ROOT}#calc">Посчитать доход</a></div>`;
   $('#dPaper .redact').addEventListener('click', e => e.target.classList.add('open'));
   $('#dPaper .redact').addEventListener('keydown', e => e.key === 'Enter' && e.target.classList.add('open'));
   if (!dlg.open) dlg.showModal();

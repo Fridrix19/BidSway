@@ -8,7 +8,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-copy
   navigator.clipboard ? navigator.clipboard.writeText(b.dataset.copy).then(done, done) : done(); });
 
 // who is on duty, by Moscow time
-const DESKS = [['Саппорт', 'Связь', '/assets/img/cast/07-support-f-01.webp', 0, 24], ['Вебмастера', 'Рыжая, Тихий, Кремень', '/assets/img/cast/02-affiliate-f-01.webp', 10, 22], ['Бизнес', 'Улыбка, Графиня', '/assets/img/cast/04-bizdev-m-01.webp', 10, 19], ['Финансы', 'Сейф, Счёты', '/assets/img/cast/05-finance-m-01.webp', 10, 18], ['Техника', 'Пиксель', '/assets/img/cast/06-tech-m-01.webp', 11, 20]];
+const DESKS = [['Саппорт', 'Связь', BS_ROOT + 'assets/img/cast/07-support-f-01.webp', 0, 24], ['Вебмастера', 'Рыжая, Тихий, Кремень', BS_ROOT + 'assets/img/cast/02-affiliate-f-01.webp', 10, 22], ['Бизнес', 'Улыбка, Графиня', BS_ROOT + 'assets/img/cast/04-bizdev-m-01.webp', 10, 19], ['Финансы', 'Сейф, Счёты', BS_ROOT + 'assets/img/cast/05-finance-m-01.webp', 10, 18], ['Техника', 'Пиксель', BS_ROOT + 'assets/img/cast/06-tech-m-01.webp', 11, 20]];
 const msk = () => { const d = new Date(), u = d.getTime() + d.getTimezoneOffset() * 6e4; return new Date(u + 3 * 36e5); };
 function duty() {
   const t = msk(), h = t.getHours() + t.getMinutes() / 60, wd = t.getDay(), weekend = wd === 0 || wd === 6;

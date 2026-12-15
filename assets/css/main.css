@@ -49,7 +49,7 @@ a { color: inherit; }
 
 :root { --cond: "Fira Sans Extra Condensed", "Arial Narrow", sans-serif; --bg: #0E0A0B; }
 html, body { overflow-x: clip; }
-body { background: var(--bg) url(/assets/img/crumple.jpg) center top / 1400px auto repeat; color: var(--cream); }
+body { background: var(--bg) url(../img/crumple.jpg) center top / 1400px auto repeat; color: var(--cream); }
 .cond { font-family: var(--cond); text-transform: uppercase; }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
@@ -372,7 +372,7 @@ input[type=range] { background: linear-gradient(90deg, var(--red) var(--p, 50%),
 .burger span { display: block; height: 3px; background: var(--cream); transition: transform .2s; }
 .burger:hover span:nth-child(2) { transform: translateX(6px); }
 html.lock { overflow: hidden; }
-.msheet { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; padding: 18px 24px 28px; background: var(--bg) url(/assets/img/crumple.jpg) center / 900px auto; color: var(--cream);
+.msheet { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; padding: 18px 24px 28px; background: var(--bg) url(../img/crumple.jpg) center / 900px auto; color: var(--cream);
   clip-path: circle(0 at calc(100% - 48px) 44px); transition: clip-path .5s cubic-bezier(.6,0,.2,1); overflow-y: auto; }
 .msheet.open { clip-path: circle(150% at calc(100% - 48px) 44px); }
 .msheet-top { display: flex; justify-content: space-between; align-items: center; } .msheet-top img { height: 28px; }

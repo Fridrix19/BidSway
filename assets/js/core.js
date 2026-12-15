@@ -41,17 +41,17 @@ const plural = (n, one, few, many) => { const a = n % 10, b = n % 100; return a 
 const unit = s => String(s).replace(/ (\$|%|€|дн)/g, '\u00a0$1');
 const caseCard = o => `<article class="case${o.hot ? ' hot' : ''}" data-no="${o.no}" data-v="${o.v}"><div class="row"><span>Операция № ${o.no}</span><span>${o.geo}</span></div>
   <h3>${VERT[o.v]}, ${o.country}</h3><div class="rate">${unit(o.rate)}</div><dl><dt>Трафик</dt><dd>${o.traf.join(', ')}</dd><dt>Холд</dt><dd>${o.hold} ${plural(o.hold, 'день', 'дня', 'дней')}</dd></dl>
-  <a class="go" href="/offers/#op-${o.no}">Открыть досье →</a><span class="stamp${o.st === 'В работе' ? ' navy' : ''}">${o.st}</span></article>`;
+  <a class="go" href="${BS_ROOT}offers/#op-${o.no}">Открыть досье →</a><span class="stamp${o.st === 'В работе' ? ' navy' : ''}">${o.st}</span></article>`;
 window.plural = plural; window.caseCard = caseCard;
 
 /* ---------- site map ---------- */
 const P = {
-  home: ['Главная', '/'], offers: ['Офферы', '/offers/'], aff: ['Вебмастерам', '/webmasters/'], adv: ['Рекламодателям', '/advertisers/'],
-  about: ['Об агентстве', '/about/'], team: ['Команда', '/team/'], careers: ['Вакансии', '/careers/'], media: ['Медиа', '/media/'],
-  faq: ['FAQ', '/faq/'], contacts: ['Контакты', '/contacts/']
+  home: ['Главная', BS_ROOT], offers: ['Офферы', BS_ROOT + 'offers/'], aff: ['Вебмастерам', BS_ROOT + 'webmasters/'], adv: ['Рекламодателям', BS_ROOT + 'advertisers/'],
+  about: ['Об агентстве', BS_ROOT + 'about/'], team: ['Команда', BS_ROOT + 'team/'], careers: ['Вакансии', BS_ROOT + 'careers/'], media: ['Медиа', BS_ROOT + 'media/'],
+  faq: ['FAQ', BS_ROOT + 'faq/'], contacts: ['Контакты', BS_ROOT + 'contacts/']
 };
 const agency = ['about', 'team', 'careers'];
-const JOIN = $('#join') ? '#join' : '/#join';
+const JOIN = $('#join') ? '#join' : BS_ROOT + '#join';
 const A = k => `<a href="${P[k][1]}"${k === page ? ' aria-current="page"' : ''}>${P[k][0]}</a>`;
 const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
@@ -70,7 +70,7 @@ const hdr = $('#hdr');
 if (hdr) {
   hdr.outerHTML = `<a class="skip" href="#main">К содержанию</a><div class="prog" id="prog" aria-hidden="true"></div>
 <header class="wrap nav" id="nav">
-  <a class="logo-link" href="/" aria-label="BidSway — на главную"><img class="logo" src="/assets/img/wordmark-dark.svg" alt="BID$WAY" width="110" height="30"></a>
+  <a class="logo-link" href="${BS_ROOT}" aria-label="BidSway — на главную"><img class="logo" src="${BS_ROOT}assets/img/wordmark-dark.svg" alt="BID$WAY" width="110" height="30"></a>
   <ul class="menu">
     <li>${A('offers')}</li><li>${A('aff')}</li><li>${A('adv')}</li>
     <li class="dd${agency.includes(page) ? ' on' : ''}"><button type="button" aria-expanded="false" aria-controls="ddAgency">Агентство <i aria-hidden="true"></i></button>
@@ -82,7 +82,7 @@ if (hdr) {
   <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="msheet"><span></span><span></span><span></span></button>
 </header>
 <div class="msheet" id="msheet" hidden>
-  <div class="msheet-top"><img src="/assets/img/wordmark-dark.svg" alt="BID$WAY"><button class="msheet-x" type="button" aria-label="Закрыть меню">×</button></div>
+  <div class="msheet-top"><img src="${BS_ROOT}assets/img/wordmark-dark.svg" alt="BID$WAY"><button class="msheet-x" type="button" aria-label="Закрыть меню">×</button></div>
   <nav aria-label="Все разделы"><ol>${Object.keys(P).map(k => `<li>${A(k)}</li>`).join('')}</ol></nav>
   <div class="msheet-bot"><a class="btn btn--red" href="${JOIN}">Стать агентом</a><a class="login" href="${esc(CFG.cabinet.login)}">Войти</a></div>
 </div>`;
@@ -93,12 +93,12 @@ const main = $('main'); if (main && !main.id) main.id = 'main';
 /* ---------- footer ---------- */
 const ftr = $('#ftr');
 if (ftr) ftr.outerHTML = `<footer><div class="wrap">
-  <div class="cols"><div><a href="/"><img src="/assets/img/wordmark-dark.svg" alt="BID$WAY"></a><p class="ftr-about">CPA-сеть для iGaming. Агентство, где ваш трафик — главное задание.</p></div>
+  <div class="cols"><div><a href="${BS_ROOT}"><img src="${BS_ROOT}assets/img/wordmark-dark.svg" alt="BID$WAY"></a><p class="ftr-about">CPA-сеть для iGaming. Агентство, где ваш трафик — главное задание.</p></div>
     <div><h4>Вебмастерам</h4><ul><li>${A('offers')}</li><li>${A('aff')}</li><li>${A('faq')}</li></ul></div>
     <div><h4>Агентство</h4><ul><li>${A('about')}</li><li>${A('team')}</li><li>${A('careers')}</li><li>${A('media')}</li></ul></div>
     <div><h4>Связь</h4><ul><li>${A('adv')}</li><li>${A('contacts')}</li><li>${ext(CFG.links.telegramChannel, 'Telegram-канал')}</li></ul></div></div>
   <div class="fine"><span>© ${new Date().getFullYear()} BidSway. Все операции засекречены, кроме выплат.</span>
-    <span class="legal"><a href="/privacy/">Политика конфиденциальности</a><a href="/terms/">Условия</a><a href="/cookies/">Cookies</a></span></div>
+    <span class="legal"><a href="${BS_ROOT}privacy/">Политика конфиденциальности</a><a href="${BS_ROOT}terms/">Условия</a><a href="${BS_ROOT}cookies/">Cookies</a></span></div>
 </div></footer>`;
 
 /* ---------- toast ---------- */

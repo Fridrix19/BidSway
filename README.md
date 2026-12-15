@@ -37,7 +37,13 @@ assets/img/  assets/lottie/
    * **Netlify, Cloudflare Pages** — заголовки в `_headers`, 404 подхватится сам.
 4. Заменить домен `bidsway.com` в `robots.txt`, `sitemap.xml`, `nginx.conf.example`, если он другой.
 
-Сайт рассчитан на корень домена (пути вида `/assets/...`). В подпапке работать не будет.
+Сайт работает и в корне домена, и в подпапке, например на GitHub Pages (`https://fridrix19.github.io/BidSway/`):
+в разметке пути относительные, а скрипты берут адрес сайта из `window.BS_ROOT` (его вычисляет `config.js`).
+
+### GitHub Pages
+
+Settings → Pages → Source: Deploy from a branch → `main`, папка `/ (root)`. Файл `.nojekyll` уже лежит в корне.
+Формы на GitHub Pages не работают: там нет сервера, который принял бы заявку. Для них нужен свой хостинг с бэкендом.
 
 ## Что заменить перед запуском
 

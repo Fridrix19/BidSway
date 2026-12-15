@@ -15,14 +15,14 @@ function pick() {
   const n = list.length, el = $('#pN');
   el.textContent = n; $('#pW').textContent = plural(n, 'операция подходит', 'операции подходят', 'операций подходит');
   if (motion) el.animate([{ transform: 'scale(1.35) rotate(-4deg)', color: 'var(--cream)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.4,.4,1)' });
-  $('#pList').innerHTML = n ? list.slice(0, 3).map(o => `<li><a href="/offers/#op-${o.no}"><span>№ ${o.no} · ${o.geo}</span><b>${VERT[o.v]}, ${o.country}</b><i>${o.rate.replace(/ (\$|%)/g, ' $1')}</i></a></li>`).join('')
+  $('#pList').innerHTML = n ? list.slice(0, 3).map(o => `<li><a href="${BS_ROOT}offers/#op-${o.no}"><span>№ ${o.no} · ${o.geo}</span><b>${VERT[o.v]}, ${o.country}</b><i>${o.rate.replace(/ (\$|%)/g, ' $1')}</i></a></li>`).join('')
     : `<li class="none">Под такой набор источников операций нет. Уберите один&nbsp;— или спросите агента, он найдёт оффер вне картотеки.</li>`;
   $('#pTip').textContent = !n ? 'Пусто. Уберите источник или пишите агенту.' : !ps.src.size ? 'Отметьте всё, что льёте. Подберу точнее.' : n < 4 ? 'Выбор узкий, зато ставки отличные.' : 'Неплохо. Забирайте задание.';
   const [nm, role, img, why] = AG[ps.vol];
-  if ($('#pAg').textContent !== nm) { $('#pImg').src = `/assets/img/cast/${img}-01.webp`; if (motion) $('#pImg').animate([{ opacity: 0, translate: '0 20px' }, { opacity: 1, translate: '0 0' }], { duration: 400, easing: 'ease-out' }); }
+  if ($('#pAg').textContent !== nm) { $('#pImg').src = `${BS_ROOT}assets/img/cast/${img}-01.webp`; if (motion) $('#pImg').animate([{ opacity: 0, translate: '0 20px' }, { opacity: 1, translate: '0 0' }], { duration: 400, easing: 'ease-out' }); }
   $('#pAg').textContent = nm; $('#pRole').textContent = role; $('#pWhy').textContent = why;
   const tags = [ps.v === 'bet' ? 'betting' : ps.v === 'casino' ? 'casino' : '', ...[...ps.src].map(s => s.toLowerCase())].filter(Boolean);
-  $('#pAll').href = '/offers/' + (tags.length ? '#' + tags.join('+') : '');
+  $('#pAll').href = BS_ROOT + 'offers/' + (tags.length ? '#' + tags.join('+') : '');
 }
 $('#pSrc').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const k = b.dataset.src; ps.src.has(k) ? ps.src.delete(k) : ps.src.add(k); b.setAttribute('aria-pressed', ps.src.has(k)); pick(); });
 $('#pV').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ps.v = b.dataset.v; $$('#pV button').forEach(x => x.setAttribute('aria-pressed', x === b)); pick(); });
