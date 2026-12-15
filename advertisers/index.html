@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рекламодателям — BidSway</title>
+<meta name="description" content="Депозитные игроки для казино и беттинга: план запуска, проверка трафика и модели оплаты.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BidSway">
+<meta property="og:title" content="Рекламодателям — BidSway">
+<meta property="og:description" content="Депозитные игроки для казино и беттинга: план запуска, проверка трафика и модели оплаты.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="theme-color" content="#0E0A0B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Pangolin&amp;family=Rubik:wght@700;900&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body data-page="adv">
+<div id="hdr"></div>
+
+<main>
+  <div class="wrap p-hero">
+    <nav class="crumbs" aria-label="Вы здесь"><a href="/">Главная</a><span>Рекламодателям</span></nav>
+    <h1>Заказ <em>на&nbsp;игроков</em></h1>
+    <div class="sub">
+      <p>Вы&nbsp;называете ГЕО, ставку и&nbsp;KPI. Агентство собирает команду вебмастеров, проверяет каждый источник и&nbsp;приводит депозитных игроков, а&nbsp;не&nbsp;клики.</p>
+      <div class="facts"><div><b>3&nbsp;000+</b><span>агентов в&nbsp;сети</span></div><div><b>120</b><span>ГЕО</span></div><div><b>48&nbsp;ч</b><span>до&nbsp;первого трафика</span></div></div>
+    </div>
+    <img class="stick" src="/assets/img/st/09-money-01.webp" alt="">
+    <div class="hero-acts"><a class="btn btn--red" href="#brief">Обсудить запуск</a><a class="alt" href="#plan">Спланировать операцию →</a></div>
+  </div>
+
+  <!-- 01 plan -->
+  <section class="wrap" id="plan">
+    <div class="head"><h2><small>§&nbsp;01</small>План <em>операции</em></h2><p>Задайте рынок и&nbsp;цель&nbsp;— Шеф набросает план: сколько агентов, какие источники, когда первый трафик.</p></div>
+    <div class="planner reveal">
+      <form class="pl-in" data-local>
+        <fieldset><legend>Вертикаль</legend><div class="seg" id="plV"><button type="button" data-v="casino" aria-pressed="true">Казино</button><button type="button" data-v="bet" aria-pressed="false">Беттинг</button></div></fieldset>
+        <fieldset><legend>Рынки</legend><div class="chips" id="plGeo"></div></fieldset>
+        <fieldset><legend>Модель оплаты</legend><div class="seg" id="plM"><button type="button" data-m="CPA" aria-pressed="true">CPA</button><button type="button" data-m="RevShare" aria-pressed="false">RevShare</button><button type="button" data-m="Hybrid" aria-pressed="false">Hybrid</button></div></fieldset>
+        <div class="field"><label for="plFtd">Цель, FTD в&nbsp;месяц <output id="plFtdO" class="num">600</output></label><input id="plFtd" type="range" min="100" max="5000" step="100" value="600"></div>
+      </form>
+      <div class="pl-out" aria-live="polite">
+        <span class="stamp" id="plStamp">Черновик</span>
+        <div class="meta"><span>План № <b id="plNo">0001</b></span><span id="plMeta">Казино · CPA</span></div>
+        <h3 id="plName">Операция «Маяк»</h3>
+        <div class="pl-grid">
+          <div><span>Агентов на&nbsp;операции</span><b id="plAg">6</b></div>
+          <div><span>Первый трафик</span><b id="plStart">через 48&nbsp;ч</b></div>
+          <div><span>Тестовый объём</span><b id="plTest">60&nbsp;FTD</b></div>
+          <div><span>Тест</span><b id="plTerm">7–14&nbsp;дней</b></div>
+        </div>
+        <h4>Источники под&nbsp;ваши рынки</h4>
+        <div class="src" id="plSrc"></div>
+        <p class="pl-note" id="plNote"></p>
+        <div class="acts"><button class="btn btn--red" type="button" id="plSend">Передать план агенту</button><span class="small">Предварительный расчёт, уточним на&nbsp;созвоне</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 launch -->
+  <section class="wrap" id="launch">
+    <div class="head"><h2><small>§&nbsp;02</small>Как&nbsp;идёт <em>запуск</em></h2><p>Пять этапов от&nbsp;брифа до&nbsp;масштаба. На&nbsp;каждом&nbsp;— один ответственный менеджер, без&nbsp;пересылок между отделами.</p></div>
+    <ol class="launch" id="launchLine">
+      <li><span class="d">День 1</span><b>Бриф</b><p>ГЕО, ставка, KPI, запрещённые источники и&nbsp;креативные ограничения.</p></li>
+      <li><span class="d">День 1–2</span><b>Договор и&nbsp;трекинг</b><p>Подписываем условия, ставим постбэк, проверяем передачу событий.</p></li>
+      <li><span class="d">День 2–3</span><b>Отбор агентов</b><p>Даём оффер вебмастерам с&nbsp;подходящим трафиком и&nbsp;историей по&nbsp;ГЕО.</p></li>
+      <li><span class="d">1–2 недели</span><b>Тест</b><p>Ограниченный кап, ежедневный отчёт по&nbsp;качеству, правки связок.</p></li>
+      <li><span class="d">Дальше</span><b>Масштаб</b><p>Поднимаем капы на&nbsp;источниках, которые прошли KPI. Сверка каждую неделю.</p></li>
+    </ol>
+  </section>
+
+  <!-- 03 quality -->
+  <section class="wrap" id="quality">
+    <div class="head"><h2><small>§&nbsp;03</small>Три фильтра <em>качества</em></h2><p>Трафик доходит до&nbsp;вас, только пройдя три проверки. Наведите на&nbsp;слой&nbsp;— покажем, что&nbsp;он&nbsp;отсеивает.</p></div>
+    <div class="quality reveal">
+      <div class="funnel" id="funnel">
+        <button type="button" data-i="0"><b>Весь входящий трафик</b><span>100&nbsp;%</span></button>
+        <button type="button" data-i="1"><b>Автоматический антифрод</b><span>−12&nbsp;%</span></button>
+        <button type="button" data-i="2"><b>Ручная проверка агентом</b><span>−5&nbsp;%</span></button>
+        <button type="button" data-i="3" class="win"><b>Ваши игроки</b><span>83&nbsp;%</span></button>
+      </div>
+      <div class="fn-card" id="fnCard" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- 04 models -->
+  <section class="wrap" id="models">
+    <div class="head"><h2><small>§&nbsp;04</small>Модели <em>оплаты</em></h2><p>Платите за&nbsp;результат. Модель выбираем под&nbsp;вашу экономику игрока и&nbsp;горизонт окупаемости.</p></div>
+    <div class="models reveal">
+      <article><span class="tag">Чаще всего</span><h3>CPA</h3><p class="rule">Фикс за&nbsp;первого депозитного игрока</p><ul><li>Предсказуемый бюджет</li><li>Холд 7–14&nbsp;дней на&nbsp;проверку</li><li>Подходит для&nbsp;быстрого захвата ГЕО</li></ul></article>
+      <article><h3>RevShare</h3><p class="rule">Процент от&nbsp;дохода с&nbsp;игрока навсегда</p><ul><li>Ноль затрат на&nbsp;старте</li><li>Вебмастер заинтересован в&nbsp;качестве</li><li>Подходит для&nbsp;длинного LTV</li></ul></article>
+      <article><h3>Hybrid</h3><p class="rule">Меньший фикс плюс процент</p><ul><li>Баланс риска для&nbsp;обеих сторон</li><li>Привлекает сильные команды</li><li>Подходит для&nbsp;новых брендов</li></ul></article>
+    </div>
+  </section>
+
+  <!-- 05 faq -->
+  <section class="wrap" id="qa">
+    <div class="faq"><div><div class="head m0"><h2><small>§&nbsp;05</small>Вопросы <em>рекламодателей</em></h2></div><aside><img src="/assets/img/st/06-think-01.webp" alt=""><a href="/faq/">Все&nbsp;вопросы →</a></aside></div>
+      <div>
+        <details open><summary>Какие бренды вы&nbsp;берёте?</summary><div class="ans">Только лицензированные казино и&nbsp;букмекеров. Перед запуском проверяем лицензию, выплаты игрокам и&nbsp;отзывы.</div></details>
+        <details><summary>Как&nbsp;вы&nbsp;боретесь с&nbsp;фродом?</summary><div class="ans">Автоматический антифрод на&nbsp;входе, ручная проверка источников агентом и&nbsp;еженедельная сверка. Подтверждённый фрод не&nbsp;оплачивается.</div></details>
+        <details><summary>Можно ограничить источники?</summary><div class="ans">Да. Запрещённые источники, ГЕО и&nbsp;креативы фиксируем в&nbsp;брифе, агенты получают их&nbsp;вместе с&nbsp;оффером.</div></details>
+        <details><summary>Как&nbsp;часто отчёт?</summary><div class="ans">Статистика в&nbsp;реальном времени, сводка менеджера каждый день на&nbsp;тесте и&nbsp;каждую неделю после. Формат сверки <span class="redact">подстроим под&nbsp;вашу BI-систему</span>.</div></details>
+      </div></div>
+  </section>
+
+  <!-- brief -->
+  <section class="wrap" id="brief">
+    <div class="brief reveal" id="briefBox">
+      <div class="brief-l">
+        <h2>Бриф <em>на&nbsp;операцию</em></h2>
+        <p>Заполните четыре поля&nbsp;— менеджер по&nbsp;работе с&nbsp;брендами ответит в&nbsp;течение рабочего дня.</p>
+        <div class="contact"><img src="/assets/img/cast/04-bizdev-m-01.webp" alt=""><div><span>Ваш менеджер</span><b>Улыбка</b><em>Бизнес-девелопер</em></div></div>
+        <img class="brief-chief" src="/assets/img/pose/pose-03.webp" alt="Шеф с портфелем">
+      </div>
+      <form class="brief-f" id="briefForm" data-form="brief" method="post" novalidate>
+        <label>Компания или&nbsp;бренд<input maxlength="160" id="bCo" name="bCo" autocomplete="organization" placeholder="Название бренда"></label>
+        <label>Сайт<input maxlength="160" id="bSite" name="bSite" inputmode="url" placeholder="example.com"></label>
+        <label>Telegram или&nbsp;почта<input maxlength="160" id="bCt" name="bCt" placeholder="@manager или mail@example.com"></label>
+        <label>Задача<textarea maxlength="2000" id="bTask" name="bTask" rows="4" placeholder="ГЕО, ставка, объём, сроки"></textarea></label>
+        <p class="err" id="bErr" role="alert"></p>
+        <button class="btn btn--red" type="submit">Отправить бриф</button>
+        <div class="ok-stamp" aria-hidden="true">Бриф принят</div><p class="done" id="bDone"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div id="ftr"></div>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/pages/advertisers.js" defer></script>
+</body>
+</html>

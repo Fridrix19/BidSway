@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Команда — BidSway</title>
+<meta name="description" content="Личный состав агентства: менеджеры, финансисты, техника и саппорт.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BidSway">
+<meta property="og:title" content="Команда — BidSway">
+<meta property="og:description" content="Личный состав агентства: менеджеры, финансисты, техника и саппорт.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="theme-color" content="#0E0A0B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Pangolin&amp;family=Rubik:wght@700;900&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body data-page="team">
+<div id="hdr"></div>
+
+<main>
+  <div class="wrap p-hero">
+    <nav class="crumbs" aria-label="Вы здесь"><a href="/">Главная</a><span>Агентство</span><span>Команда</span></nav>
+    <h1>Личный <em>состав</em></h1>
+    <div class="sub">
+      <p>Люди, которые отвечают вам в&nbsp;Telegram, подписывают выплаты и&nbsp;добывают офферы. У&nbsp;каждого кодовое имя и&nbsp;досье&nbsp;— откройте любое.</p>
+      <div class="facts"><div><b id="tN">11</b><span>агентов в&nbsp;штабе</span></div><div><b id="tD">6</b><span>отделов</span></div><div><b>4&nbsp;мин</b><span>средний ответ</span></div></div>
+    </div>
+    <img class="stick" src="/assets/img/st/07-thumbs-01.webp" alt="">
+  </div>
+
+  <div class="wrap">
+    <div class="tm-bar"><div class="filters" id="tf" role="group" aria-label="Отдел"></div><span class="small">Наведите на&nbsp;агента&nbsp;— проявится в&nbsp;цвете</span></div>
+  </div>
+  <section class="wrap pb">
+    <div class="roster" id="roster"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta-band reveal">
+      <div><h2>Хотите <em>в&nbsp;состав</em>?</h2><p>Агентство растёт и&nbsp;ищет менеджеров, финансистов, разработчиков и&nbsp;саппорт. Кодовое имя выдадим сами.</p>
+        <div class="acts2"><a class="btn btn--red" href="/careers/">Открытые вакансии</a><a class="alt" href="/about/">Об&nbsp;агентстве →</a></div></div>
+      <img src="/assets/img/pose/pose-04.webp" alt="Шеф агентства">
+    </div>
+  </section>
+</main>
+
+<div id="ftr"></div>
+
+<dialog class="dossier tm-dossier" id="dossier" aria-labelledby="dTitle">
+  <div class="folder"><span class="tab">Личное дело</span><span class="clip" aria-hidden="true"></span>
+    <button class="x" type="button" aria-label="Закрыть досье" id="dX">×</button>
+    <div class="paper" id="dPaper"></div>
+  </div>
+</dialog>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/pages/team.js" defer></script>
+</body>
+</html>

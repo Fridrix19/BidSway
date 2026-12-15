@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Медиа — BidSway</title>
+<meta name="description" content="Новости сети, кейсы, гайды по трафику и календарь конференций.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BidSway">
+<meta property="og:title" content="Медиа — BidSway">
+<meta property="og:description" content="Новости сети, кейсы, гайды по трафику и календарь конференций.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="theme-color" content="#0E0A0B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Pangolin&amp;family=Rubik:wght@700;900&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body data-page="media">
+<div id="hdr"></div>
+
+<main>
+  <div class="wrap p-hero">
+    <nav class="crumbs" aria-label="Вы здесь"><a href="/">Главная</a><span>Медиа</span></nav>
+    <h1>Вестник <em>агентства</em></h1>
+    <div class="sub">
+      <p>Новости сети, разборы кейсов, гайды по&nbsp;трафику и&nbsp;календарь конференций. Выходит, когда есть что&nbsp;сказать&nbsp;— обычно раз в&nbsp;неделю.</p>
+      <div class="facts"><div><b id="mN">9</b><span>материалов</span></div><div><b>4</b><span>рубрики</span></div><div><b>Пт</b><span>новый выпуск</span></div></div>
+    </div>
+    <img class="stick" src="/assets/img/st/02-laugh-01.webp" alt="">
+  </div>
+
+  <section class="wrap" id="lead"><div id="feat"></div></section>
+
+  <section class="wrap" id="news">
+    <div class="head"><h2><small>§&nbsp;01</small>Архив <em>выпусков</em></h2><p>Все&nbsp;материалы агентства. Фильтруйте по&nbsp;рубрике или&nbsp;ищите по&nbsp;словам.</p></div>
+    <div class="tm-bar"><div class="filters" id="mf" role="group" aria-label="Рубрика"></div><label class="q m-q"><span class="sr-only">Поиск по&nbsp;материалам</span><input id="mq" type="search" placeholder="Поиск по заголовкам" autocomplete="off"></label></div>
+    <div class="press" id="press"></div>
+    <div class="empty" id="mEmpty" hidden><img src="/assets/img/st/06-think-01.webp" alt=""><div><h3>Ничего не&nbsp;нашли</h3><p>В&nbsp;архиве нет материалов с&nbsp;такими словами. Попробуйте другое слово или&nbsp;рубрику.</p></div></div>
+  </section>
+
+  <section class="wrap" id="events">
+    <div class="head"><h2><small>§&nbsp;02</small>Где&nbsp;нас <em>найти</em></h2><p>Конференции, где&nbsp;будет команда агентства. Запишитесь на&nbsp;встречу заранее&nbsp;— у&nbsp;стенда бывает очередь.</p></div>
+    <div class="events reveal" id="evList"></div>
+  </section>
+
+  <section class="wrap" id="press-kit">
+    <div class="mk reveal">
+      <div class="mk-tg"><div class="mk-h"><img src="/assets/img/icons/news.svg" alt=""><div><h3>Канал агентства</h3><p>Новые офферы, сводки выплат и&nbsp;стикеры Шефа&nbsp;— раньше, чем&nbsp;на&nbsp;сайте.</p></div></div><ul class="mk-feed"><li><time>Пт, 18:00</time>Выплаты теперь и&nbsp;по&nbsp;понедельникам для&nbsp;спецагентов</li><li><time>Чт, 12:30</time>Новый оффер: беттинг, Бразилия, кап открыт</li><li><time>Ср, 10:00</time>Сводка недели: выплачено всем, кто прошёл сверку</li></ul><a class="btn btn--red" href="#" data-link="telegramChannel">Подписаться</a></div>
+      <div class="mk-kit"><h3>Пресс-кит</h3><p>Для&nbsp;журналистов и&nbsp;партнёров: логотипы, Шеф, фирменные цвета и&nbsp;справка об&nbsp;агентстве.</p>
+        <ul><li><a href="#" data-press="logos" download>Логотипы, SVG и&nbsp;PNG <span>2,4&nbsp;МБ</span></a></li><li><a href="#" data-press="stickers" download>Шеф и&nbsp;стикеры <span>8,1&nbsp;МБ</span></a></li><li><a href="#" data-press="factsheet" download>Справка об&nbsp;агентстве, PDF <span>0,3&nbsp;МБ</span></a></li></ul>
+        <a class="alt" href="/contacts/">Контакт для&nbsp;прессы →</a></div>
+    </div>
+  </section>
+</main>
+
+<div id="ftr"></div>
+
+<dialog class="dossier rd" id="reader" aria-labelledby="rTitle">
+  <div class="folder"><span class="tab">Вестник</span>
+    <button class="x" type="button" aria-label="Закрыть материал" id="rX">×</button>
+    <article class="paper" id="rPaper"></article>
+  </div>
+</dialog>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/pages/media.js" defer></script>
+</body>
+</html>

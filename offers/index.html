@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Офферы — BidSway</title>
+<meta name="description" content="Открытые офферы казино и беттинга: ГЕО, ставки, холд и источники трафика.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BidSway">
+<meta property="og:title" content="Офферы — BidSway">
+<meta property="og:description" content="Открытые офферы казино и беттинга: ГЕО, ставки, холд и источники трафика.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="theme-color" content="#0E0A0B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Pangolin&amp;family=Rubik:wght@700;900&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body data-page="offers">
+<div id="hdr"></div>
+
+<main>
+  <div class="wrap p-hero">
+    <nav class="crumbs" aria-label="Вы здесь"><a href="/">Главная</a><span>Офферы</span></nav>
+    <h1>Открытые <em>операции</em></h1>
+    <div class="sub">
+      <p>Прямые офферы казино и&nbsp;беттинга без&nbsp;посредников. Выберите операцию, откройте досье и&nbsp;заберите задание&nbsp;— агент выдаст ссылку и&nbsp;креативы.</p>
+      <div class="facts"><div><b id="fN">18</b><span>операций</span></div><div><b id="fG">7&nbsp;дн.</b><span>холд от</span></div><div><b id="fMax">210&nbsp;$</b><span>максимальная CPA</span></div></div>
+    </div>
+    <img class="stick" src="/assets/img/st/08-glasses-01.webp" alt="">
+  </div>
+
+  <div class="desk" id="desk">
+    <div class="wrap">
+      <label class="q"><span class="sr-only">Поиск по&nbsp;стране, ГЕО или&nbsp;номеру</span><input id="q" type="search" placeholder="Страна, ГЕО или номер операции" autocomplete="off"></label>
+      <div class="seg" id="vert" role="group" aria-label="Вертикаль"><button type="button" data-v="all" aria-pressed="true">Все</button><button type="button" data-v="casino" aria-pressed="false">Казино</button><button type="button" data-v="bet" aria-pressed="false">Беттинг</button></div>
+      <label><span class="sr-only">Сортировка</span><select id="sort"><option value="new">Сначала новые</option><option value="rate">Ставка выше</option><option value="hold">Холд короче</option></select></label>
+      <div class="views" role="group" aria-label="Вид"><button type="button" data-view="grid" aria-pressed="true" aria-label="Картотека"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><rect width="8" height="8"/><rect x="10" width="8" height="8"/><rect y="10" width="8" height="8"/><rect x="10" y="10" width="8" height="8"/></svg></button><button type="button" data-view="list" aria-pressed="false" aria-label="Список"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><rect width="18" height="4"/><rect y="7" width="18" height="4"/><rect y="14" width="18" height="4"/></svg></button></div>
+      <div class="row2"><span>Модель</span><span id="models"></span><i class="sep" aria-hidden="true"></i><span>Трафик</span><span id="srcs"></span><button class="reset" id="reset" type="button" hidden>Сбросить всё</button></div>
+    </div>
+  </div>
+
+  <section class="wrap" id="list" class="pb">
+    <div class="found" aria-live="polite"><span>Найдено: <b id="cnt">18</b> <span id="cntW">операций</span></span><span class="small">Ставки обновляются ежедневно</span></div>
+    <div class="cases" id="cases"></div>
+    <div class="empty" id="empty" hidden><img src="/assets/img/st/06-think-01.webp" alt=""><div><h3>Таких операций нет</h3><p>Шеф проверил картотеку: под&nbsp;эти условия офферов сейчас нет. Сбросьте фильтры или&nbsp;спросите агента&nbsp;— найдём оффер под&nbsp;ваш трафик.</p><button class="btn btn--red" type="button" id="reset2">Сбросить фильтры</button></div></div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta-band reveal">
+      <div><h2>Нет нужного <em>ГЕО</em>?</h2><p>В&nbsp;картотеке на&nbsp;сайте только часть операций. Остальные агент выдаёт лично под&nbsp;ваш источник и&nbsp;объём.</p><a class="btn btn--red" href="/#join">Запросить оффер у&nbsp;агента</a></div>
+      <img src="/assets/img/pose/pose-01.webp" alt="Шеф агентства">
+    </div>
+  </section>
+</main>
+
+<div id="ftr"></div>
+
+<dialog class="dossier" id="dossier" aria-labelledby="dTitle">
+  <div class="folder"><span class="tab">Досье</span><span class="clip" aria-hidden="true"></span>
+    <button class="x" type="button" aria-label="Закрыть досье" id="dX">×</button>
+    <div class="paper" id="dPaper"></div>
+  </div>
+</dialog>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/pages/offers.js" defer></script>
+</body>
+</html>

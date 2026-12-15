@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /cabinet/
+Disallow: /admin/
+
+Sitemap: https://bidsway.com/sitemap.xml

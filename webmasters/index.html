@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вебмастерам — BidSway</title>
+<meta name="description" content="Как работать с BidSway: снаряжение агента, подбор оффера, выплаты, ранги и правила.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BidSway">
+<meta property="og:title" content="Вебмастерам — BidSway">
+<meta property="og:description" content="Как работать с BidSway: снаряжение агента, подбор оффера, выплаты, ранги и правила.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="theme-color" content="#0E0A0B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Pangolin&amp;family=Rubik:wght@700;900&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body data-page="aff">
+<div id="hdr"></div>
+
+<main>
+  <div class="wrap p-hero">
+    <nav class="crumbs" aria-label="Вы здесь"><a href="/">Главная</a><span>Вебмастерам</span></nav>
+    <h1>Инструктаж <em>новобранца</em></h1>
+    <div class="sub">
+      <p>Всё, что&nbsp;агенту нужно знать до&nbsp;первого задания: что&nbsp;выдаём, как&nbsp;платим, что&nbsp;запрещено и&nbsp;как&nbsp;растёт ставка. Читать пять минут, работать&nbsp;— годами.</p>
+      <div class="facts"><div><b>7&nbsp;дн.</b><span>между выплатами</span></div><div><b>24/7</b><span>агент на&nbsp;связи</span></div><div><b>0&nbsp;$</b><span>за&nbsp;вступление</span></div></div>
+    </div>
+    <img class="stick" src="/assets/img/st/03-wink-01.webp" alt="">
+    <ol class="toc" aria-label="Содержание инструктажа">
+      <li><a href="#kit">Снаряжение</a></li><li><a href="#pick">Подбор задания</a></li><li><a href="#pay">Выплаты</a></li>
+      <li><a href="#ranks">Ранги</a></li><li><a href="#rules">Правила</a></li><li><a href="#qa">Вопросы</a></li>
+    </ol>
+  </div>
+
+  <!-- 01 kit -->
+  <section class="wrap" id="kit">
+    <div class="head"><h2><small>§&nbsp;01</small>Снаряжение <em>агента</em></h2><p>Выдаётся в&nbsp;первый день. Ничего докупать не&nbsp;нужно, за&nbsp;вступление не&nbsp;платите.</p></div>
+    <div class="kit reveal">
+      <article><img src="/assets/img/icons/offers.svg" alt=""><h3>Прямые офферы</h3><p>Казино и&nbsp;беттинг напрямую от&nbsp;рекламодателя. Без&nbsp;сетей-посредников и&nbsp;срезанной ставки.</p><span class="no">01</span></article>
+      <article><img src="/assets/img/icons/agent.svg" alt=""><h3>Личный агент</h3><p>Менеджер в&nbsp;Telegram подбирает оффер, проверяет связку и&nbsp;отвечает ночью тоже.</p><span class="no">02</span></article>
+      <article><img src="/assets/img/icons/document.svg" alt=""><h3>Креативы и&nbsp;преленды</h3><p>Готовые баннеры, видео и&nbsp;прелендинги под&nbsp;ГЕО. Нужен свой вариант&nbsp;— сделает дизайнер агентства.</p><span class="no">03</span></article>
+      <article><img src="/assets/img/icons/link.svg" alt=""><h3>Трекинг и&nbsp;постбэк</h3><p>Статистика в&nbsp;реальном времени, постбэк в&nbsp;ваш трекер, API для&nbsp;выгрузки.</p><span class="no">04</span></article>
+      <article><img src="/assets/img/icons/payouts.svg" alt=""><h3>Выплаты каждую неделю</h3><p>Крипта, карта или&nbsp;счёт. После холда оффера деньги уходят по&nbsp;расписанию, без&nbsp;напоминаний.</p><span class="no">05</span></article>
+      <article><img src="/assets/img/icons/contests.svg" alt=""><h3>Конкурсы и&nbsp;бонусы</h3><p>Гонки по&nbsp;объёму, бонусы за&nbsp;новые ГЕО и&nbsp;мерч агентства для&nbsp;лучших агентов.</p><span class="no">06</span></article>
+    </div>
+  </section>
+
+  <!-- 02 picker -->
+  <section class="wrap" id="pick">
+    <div class="head"><h2><small>§&nbsp;02</small>Подбор <em>задания</em></h2><p>Отметьте свой трафик&nbsp;— Шеф достанет из&nbsp;картотеки подходящие операции и&nbsp;назначит агента.</p></div>
+    <div class="pick reveal">
+      <form class="pick-in" data-local>
+        <fieldset><legend>Ваши источники</legend><div class="chips" id="pSrc"></div></fieldset>
+        <fieldset><legend>Вертикаль</legend><div class="seg" id="pV"><button type="button" data-v="all" aria-pressed="true">Любая</button><button type="button" data-v="casino" aria-pressed="false">Казино</button><button type="button" data-v="bet" aria-pressed="false">Беттинг</button></div></fieldset>
+        <fieldset><legend>Объём в&nbsp;день</legend><div class="seg" id="pVol"><button type="button" data-a="0" aria-pressed="true">До&nbsp;1&nbsp;000 кликов</button><button type="button" data-a="1" aria-pressed="false">1&nbsp;000–10&nbsp;000</button><button type="button" data-a="2" aria-pressed="false">Больше 10&nbsp;000</button></div></fieldset>
+        <img class="pick-st" src="/assets/img/st/01-smirk-01.webp" alt=""><p class="pick-tip" id="pTip">Отметьте всё, что&nbsp;льёте. Подберу точнее.</p>
+      </form>
+      <div class="pick-out" aria-live="polite">
+        <div class="pick-n"><b id="pN">18</b><span id="pW">операций подходит</span></div>
+        <ol class="pick-list" id="pList"></ol>
+        <div class="pick-agent"><img id="pImg" src="/assets/img/cast/02-affiliate-f-01.webp" alt=""><div><span>Ваш агент</span><b id="pAg">Рыжая</b><em id="pRole">Аффилейт-менеджер</em><p id="pWhy"></p></div></div>
+        <div class="acts"><a class="btn btn--red" href="#join">Получить задание</a><a class="alt" id="pAll" href="/offers/">Все&nbsp;подходящие →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 payouts -->
+  <section class="wrap" id="pay">
+    <div class="head"><h2><small>§&nbsp;03</small>Выплаты <em>по&nbsp;расписанию</em></h2><p>Неделя агентства. Холд у&nbsp;каждого оффера свой, от&nbsp;7 до&nbsp;14&nbsp;дней, дальше деньги идут по&nbsp;этому графику.</p></div>
+    <div class="week reveal" id="week">
+      <div data-d="1"><span>Пн</span><b>Закрываем неделю</b><p>Считаем лиды, прошедшие холд</p></div>
+      <div data-d="2"><span>Вт</span><b>Сверка</b><p>Спорные лиды разбираем с&nbsp;рекламодателем</p></div>
+      <div data-d="3" class="pay"><span>Ср</span><b>Выплата</b><p>Деньги уходят на&nbsp;ваш кошелёк</p><i class="stamp">Выплачено</i></div>
+      <div data-d="4"><span>Чт</span><b>Работа</b><p>Новые задания и&nbsp;тесты связок</p></div>
+      <div data-d="5"><span>Пт</span><b>Работа</b><p>Отчёт агента по&nbsp;неделе</p></div>
+      <div data-d="6" class="off"><span>Сб</span><b>Агент на&nbsp;связи</b><p>Кампании крутятся, мы&nbsp;тоже</p></div>
+      <div data-d="0" class="off"><span>Вс</span><b>Агент на&nbsp;связи</b><p>Да, и&nbsp;в&nbsp;воскресенье</p></div>
+    </div>
+    <div class="pay-row reveal">
+      <p class="count" id="count">До&nbsp;выплаты: <b>—</b></p>
+      <ul class="methods" aria-label="Способы выплаты"><li>USDT TRC20</li><li>USDT ERC20</li><li>BTC</li><li>Банковская карта</li><li>Счёт юрлица</li><li>Capitalist</li></ul>
+    </div>
+  </section>
+
+  <!-- 04 ranks -->
+  <section class="wrap" id="ranks">
+    <div class="head"><h2><small>§&nbsp;04</small>Ранги <em>агентства</em></h2><p>Ранг растёт с&nbsp;выплатами за&nbsp;месяц. Чем&nbsp;выше ранг, тем&nbsp;больше доступа. Нажмите на&nbsp;ранг, чтобы открыть его&nbsp;досье.</p></div>
+    <div class="ranks reveal" id="rankList" role="tablist" aria-label="Ранги">
+      <button type="button" role="tab" data-r="0" aria-selected="true"><span class="lv">I</span><b>Стажёр</b><em>с&nbsp;первого дня</em></button>
+      <button type="button" role="tab" data-r="1" aria-selected="false"><span class="lv">II</span><b>Агент</b><em>от&nbsp;50&nbsp;000&nbsp;$ в&nbsp;месяц</em></button>
+      <button type="button" role="tab" data-r="2" aria-selected="false"><span class="lv">III</span><b>Спецагент</b><em>от&nbsp;150&nbsp;000&nbsp;$ в&nbsp;месяц</em></button>
+      <button type="button" role="tab" data-r="3" aria-selected="false"><span class="lv">IV</span><b>Резидент</b><em>от&nbsp;400&nbsp;000&nbsp;$ в&nbsp;месяц</em></button>
+    </div>
+    <div class="rank-card" id="rankCard" role="tabpanel"></div>
+    <p class="small mt16"><a href="/#calc">Посчитать свой ранг →</a></p>
+  </section>
+
+  <!-- 05 rules -->
+  <section class="wrap" id="rules">
+    <div class="head"><h2><small>§&nbsp;05</small>Правила <em>агентства</em></h2><p>Коротко и&nbsp;без&nbsp;мелкого шрифта. Нарушение&nbsp;— заморозка выплат по&nbsp;операции до&nbsp;разбора.</p></div>
+    <div class="rules reveal">
+      <div class="ok"><h3>Разрешено</h3><ul><li>FB, Google, push, SEO, ASO, in-app и&nbsp;Telegram</li><li>Свои креативы&nbsp;— после проверки агентом</li><li>Несколько источников на&nbsp;одну операцию</li><li>Субаккаунты для&nbsp;команды</li></ul></div>
+      <div class="no"><h3>Запрещено</h3><ul><li>Фрод, боты и&nbsp;накрутка депозитов</li><li>Мотивированный трафик</li><li>Брендовый контекст без&nbsp;согласования</li><li>Спам в&nbsp;почте и&nbsp;мессенджерах</li><li>Обещания «гарантированного выигрыша»</li></ul><span class="stamp">Запрещено</span></div>
+    </div>
+  </section>
+
+  <!-- 06 faq -->
+  <section class="wrap" id="qa">
+    <div class="faq"><div><div class="head m0"><h2><small>§&nbsp;06</small>Вопросы <em>новобранцев</em></h2></div><aside><img src="/assets/img/st/06-think-01.webp" alt=""><a href="/faq/">Все&nbsp;вопросы →</a></aside></div>
+      <div>
+        <details open><summary>Нужен опыт в&nbsp;арбитраже?</summary><div class="ans">Нет. Новичку агент подберёт оффер с&nbsp;низким порогом входа, выдаст готовую связку и&nbsp;проверит первые запуски.</div></details>
+        <details><summary>Сколько ждать первую выплату?</summary><div class="ans">Холд оффера плюс ближайшая среда. Для&nbsp;офферов с&nbsp;холдом 7&nbsp;дней первая выплата приходит через&nbsp;8–14&nbsp;дней после первого депозита.</div></details>
+        <details><summary>Можно работать с&nbsp;командой?</summary><div class="ans">Да. Заведём субаккаунты, статистика по&nbsp;каждому байеру, выплата одной суммой или&nbsp;раздельно.</div></details>
+        <details><summary>Что&nbsp;если лид не&nbsp;засчитали?</summary><div class="ans">Агент поднимает его&nbsp;на&nbsp;сверке во&nbsp;вторник и&nbsp;показывает, что&nbsp;ответил рекламодатель. Спорные случаи <span class="redact">решаем в&nbsp;пользу вебмастера, если данные чистые</span>.</div></details>
+      </div></div>
+  </section>
+
+  <section class="wrap" id="join">
+    <div class="final reveal" id="final">
+      <div><h2>Готов<br><span>к&nbsp;заданию?</span></h2>
+        <p>Оставьте Telegram&nbsp;— агент напишет в&nbsp;течение рабочего дня, выдаст кодовое имя и&nbsp;первое задание.</p>
+        <form class="apply" id="apply" data-form="apply" method="post" novalidate><label for="tg" class="sr-only">Ваш Telegram</label><input maxlength="160" id="tg" name="tg" placeholder="@username" autocomplete="off"><button class="btn" type="submit">Стать агентом</button><p class="err" id="err" role="alert"></p></form>
+        <div class="ok-stamp" aria-hidden="true">Принято</div><p class="done" id="done"></p></div>
+      <img src="/assets/img/pose/pose-02.webp" alt="Шеф агентства">
+    </div>
+  </section>
+</main>
+
+<div id="ftr"></div>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/pages/webmasters.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — BidSway</title>
+<meta name="description" content="Ответы на частые вопросы вебмастеров и рекламодателей.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BidSway">
+<meta property="og:title" content="FAQ — BidSway">
+<meta property="og:description" content="Ответы на частые вопросы вебмастеров и рекламодателей.">
+<meta property="og:image" content="/assets/img/og.jpg">
+<meta name="theme-color" content="#0E0A0B">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Pangolin&amp;family=Rubik:wght@700;900&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body data-page="faq">
+<div id="hdr"></div>
+
+<main>
+  <div class="wrap p-hero">
+    <nav class="crumbs" aria-label="Вы здесь"><a href="/">Главная</a><span>FAQ</span></nav>
+    <h1>Секретные <em>материалы</em></h1>
+    <div class="sub">
+      <p>Ответы на&nbsp;вопросы, которые агенты и&nbsp;рекламодатели задают чаще всего. Не&nbsp;нашли свой&nbsp;— спросите Шефа внизу страницы.</p>
+      <div class="facts"><div><b id="fqN">24</b><span>рассекречено</span></div><div><b id="fqC">5</b><span>рубрик</span></div><div><b>4&nbsp;мин</b><span>ответ агента</span></div></div>
+    </div>
+    <img class="stick" src="/assets/img/st/06-think-01.webp" alt="">
+  </div>
+
+  <div class="desk fq-desk">
+    <div class="wrap">
+      <label class="q"><span class="sr-only">Поиск по&nbsp;вопросам</span><input id="fq" type="search" placeholder="Например: холд, постбэк, минимальная выплата" autocomplete="off"></label>
+      <div class="row2" id="fqCats"></div>
+    </div>
+  </div>
+
+  <section class="wrap pb">
+    <div class="fq-grid">
+      <nav class="fq-toc" id="fqToc" aria-label="Рубрики"></nav>
+      <div><div class="found" aria-live="polite"><span>Найдено: <b id="fqCnt">24</b> <span id="fqW">вопроса</span></span><button class="reset" id="fqAll" type="button">Раскрыть все</button></div>
+        <div class="fq" id="fqList"></div>
+        <div class="empty" id="fqEmpty" hidden><img src="/assets/img/st/04-shock-01.webp" alt=""><div><h3>Это&nbsp;засекречено даже от&nbsp;нас</h3><p>По&nbsp;такому запросу ответа нет. Задайте вопрос Шефу&nbsp;— добавим его&nbsp;в&nbsp;материалы.</p><a class="btn btn--red" href="#ask">Спросить Шефа</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="ask">
+    <div class="cta-band reveal">
+      <div><h2>Вопрос <em>Шефу</em></h2><p>Опишите, что&nbsp;непонятно. Агент ответит в&nbsp;Telegram, а&nbsp;самые частые вопросы мы&nbsp;рассекретим здесь.</p>
+        <form class="ask" id="askForm" data-form="question" method="post" novalidate><label for="aQ" class="sr-only">Ваш вопрос</label><input maxlength="160" id="aQ" name="aQ" placeholder="Ваш вопрос" autocomplete="off"><label for="aTg" class="sr-only">Telegram</label><input maxlength="160" id="aTg" name="aTg" placeholder="@username" autocomplete="off"><button class="btn btn--red" type="submit">Отправить</button><p class="err" id="aErr" role="alert"></p></form>
+        <p class="done" id="aDone"></p></div>
+      <img src="/assets/img/pose/pose-02.webp" alt="Шеф агентства на телефоне">
+    </div>
+  </section>
+</main>
+
+<div id="ftr"></div>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/pages/faq.js" defer></script>
+</body>
+</html>
