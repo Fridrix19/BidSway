@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Регистрация — BidSway</title>
+<meta name="description" content="Регистрация в личном кабинете BidSway.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0E0A0B">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Pangolin&amp;family=Rubik:wght@700;900&amp;display=swap">
+<link rel="stylesheet" href="../../assets/css/main.css">
+</head>
+<body data-page="signup">
+<div id="hdr"></div>
+
+<main class="auth-page">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Вы здесь"><a href="../../">Главная</a><span>Регистрация</span></nav>
+    <div class="brief auth reveal" id="authBox">
+      <div class="brief-l">
+        <h1>Стать <em>агентом</em></h1>
+        <p>Регистрация в&nbsp;кабинете BidSway. После неё менеджер напишет в&nbsp;Telegram и&nbsp;выдаст кодовое имя.</p>
+        <p class="auth-alt">Уже в&nbsp;деле? <a href="../../cabinet/login/">Войти →</a></p>
+        <img class="brief-chief" src="../../assets/img/pose/pose-01.webp" alt="">
+      </div>
+      <form class="brief-f" id="authForm" data-form="signup" data-auth="signup" method="post" novalidate>
+        <fieldset class="topic"><legend>Кто вы</legend><div class="seg" id="aRole"><button type="button" aria-pressed="true" data-role="webmaster">Вебмастер</button><button type="button" aria-pressed="false" data-role="advertiser">Рекламодатель</button></div></fieldset>
+        <label>Почта<input type="email" maxlength="160" id="aEmail" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="mail@example.com"></label>
+        <label>Telegram<input maxlength="33" id="aTg" name="telegram" autocapitalize="off" spellcheck="false" placeholder="@username"></label>
+        <label>Пароль<span class="pw"><input type="password" maxlength="128" id="aPass" name="password" autocomplete="new-password" placeholder="Не&nbsp;короче 8&nbsp;символов"><button class="pw-eye" type="button" aria-label="Показать пароль" aria-pressed="false"></button></span></label>
+        <label>Пароль ещё раз<span class="pw"><input type="password" maxlength="128" id="aPass2" name="password2" autocomplete="new-password" placeholder="Повторите пароль"><button class="pw-eye" type="button" aria-label="Показать пароль" aria-pressed="false"></button></span></label>
+        <label class="chk"><input type="checkbox" id="aAgree" name="agree"><span>Принимаю <a href="../../terms/">условия</a> и&nbsp;<a href="../../privacy/">политику конфиденциальности</a></span></label>
+        <p class="err" id="aErr" role="alert"></p>
+        <button class="btn btn--red" type="submit">Зарегистрироваться</button>
+        <p class="auth-note" id="aNote" role="status"></p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div id="ftr"></div>
+<script src="../../assets/js/config.js" defer></script>
+<script src="../../assets/js/data.js" defer></script>
+<script src="../../assets/js/core.js" defer></script>
+<script src="../../assets/js/pages/auth.js" defer></script>
+</body>
+</html>

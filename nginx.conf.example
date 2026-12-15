@@ -37,7 +37,8 @@ server {
 
     # backend hooks: forms, personal cabinet, admin panel
     # location /api/     { proxy_pass http://127.0.0.1:8000; limit_req zone=forms burst=5 nodelay; }
-    # location /cabinet/ { proxy_pass http://127.0.0.1:8000; }
+    # /cabinet/login/ and /cabinet/signup/ are static pages of this site; proxy only the app itself:
+    # location /cabinet/ { try_files $uri $uri/ @cabinet; }  location @cabinet { proxy_pass http://127.0.0.1:8000; }
     # location /admin/   { proxy_pass http://127.0.0.1:8000; allow 10.0.0.0/8; deny all; }
 
     gzip on;

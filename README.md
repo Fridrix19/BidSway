@@ -55,7 +55,9 @@ Settings → Pages → Source: Deploy from a branch → `main`, папка `/ (r
 | `links.tgWebmasters / tgAdvertisers / tgSupport` | `bidsway_aff / _biz / _help` | дежурные отделов, кнопки «Написать» |
 | `links.pressEmail` | `press@bidsway.com` | почта прессы |
 | `links.pressKit.*` | `/press/...` | архивы пресс-кита: положить файлы в `/press/` |
-| `cabinet.login / signup` | `/cabinet/login` | вход и регистрация в личном кабинете |
+| `cabinet.login / signup` | `/cabinet/login/`, `/cabinet/signup/` | страницы входа и регистрации (уже есть на сайте) |
+| `cabinet.home` | `/cabinet/` | куда попадает агент после входа |
+| `auth.login / signup / reset` | `null` | адреса API входа и регистрации; `null` — не подключено, формы показывают «скоро откроется» |
 | `admin` | `/admin/` | админка |
 
 Ники на странице «Контакты» стоят прямо в разметке (`contacts/index.html`, блок `.hand`) — поменять там же.
@@ -98,6 +100,21 @@ Settings → Pages → Source: Deploy from a branch → `main`, папка `/ (r
 Кнопки «Вход» и «Регистрация» ведут на `cabinet.login` и `cabinet.signup`. Кабинет и админка — отдельные приложения
 на `/cabinet/` и `/admin/` (закрыты от поисковиков в `robots.txt`) или на поддомене.
 Админку лучше дополнительно закрыть по IP или VPN.
+
+### Вход и регистрация
+
+Страницы `/cabinet/login/` и `/cabinet/signup/` лежат на сайте и закрыты от поисковиков (`noindex`, `robots.txt`).
+Пока `auth.login` и `auth.signup` в `config.js` равны `null`, формы проверяют поля и показывают «скоро откроется».
+Чтобы подключить, впишите адреса API:
+
+| Форма | Ключ | Тело запроса |
+|---|---|---|
+| Вход | `auth.login` | `login` (почта или @telegram), `password`, `remember` |
+| Регистрация | `auth.signup` | `role` (`webmaster` / `advertiser`), `email`, `telegram`, `password` |
+
+Ответ `2xx` — переход на `redirect` из JSON-ответа (только путь на этом же сайте) или на `cabinet.home`.
+Ошибка — текст из поля `message` показывается под формой. Сессию сервер ставит сам cookie (`HttpOnly; Secure; SameSite=Lax`).
+`auth.reset` — адрес страницы «Забыли пароль?»; пока `null`, ссылка подсказывает написать в саппорт.
 
 Если API или кабинет переезжают на другой домен, добавьте его в `Content-Security-Policy`:
 `connect-src` — для API, `form-action` — если формы будут отправляться туда напрямую.
