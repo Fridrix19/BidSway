@@ -231,8 +231,8 @@ footer .fine { display: flex; justify-content: space-between; flex-wrap: wrap; g
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
 /* sticky nav with a reading line */
-.nav { position: sticky; top: 0; z-index: 40; transition: transform .35s cubic-bezier(.2,.9,.25,1), padding .25s, margin .25s; }
-.nav.stuck { padding: 12px 0; margin-bottom: 17px; box-shadow: 0 0 0 100vmax rgba(14,10,11,.96); clip-path: inset(0 -100vmax -3px); border-bottom: 3px solid var(--cream); }
+.nav { position: sticky; top: 0; z-index: 40; overflow-anchor: none; transition: transform .35s cubic-bezier(.2,.9,.25,1), padding .25s, margin .25s; }
+.nav.stuck { padding: 12px 0; margin-bottom: 20px; box-shadow: 0 0 0 100vmax rgba(14,10,11,.96); clip-path: inset(0 -100vmax -3px); border-bottom: 3px solid var(--cream); }
 .nav.away { transform: translateY(-110%); }
 .prog { position: fixed; z-index: 41; left: 0; top: 0; height: 4px; width: 100%; background: var(--red); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); pointer-events: none; }
 
