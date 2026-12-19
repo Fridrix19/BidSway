@@ -1352,15 +1352,9 @@ dl.req dt { font: 800 14px var(--cond); text-transform: uppercase; letter-spacin
 
 /* ---------- Telegram button: brand tile + button (the site collects no data) ---------- */
 .tg-btn { display: inline-flex; align-items: stretch; gap: 8px; text-decoration: none; }
-.tg-btn .tg-ico { display: grid; place-items: center; width: 58px; flex: none; background: var(--cream); border: var(--line) solid var(--cream); border-radius: 2px; box-shadow: 6px 6px 0 var(--red); transition: transform .15s, box-shadow .15s; }
-.tg-btn .tg-ico img { width: 34px; height: 34px; }
 .tg-btn .btn { box-shadow: 6px 6px 0 var(--cream); transition: transform .15s, box-shadow .15s; }
-.tg-btn:hover .tg-ico { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--red); }
 .tg-btn:hover .btn { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--cream); }
 /* on cream (cards): ink outline and ink shadows */
-.tg-card .tg-btn .tg-ico { border-color: var(--ink); }
-.tg-card .tg-btn .tg-ico, .tg-card .tg-btn .btn { box-shadow: 6px 6px 0 var(--ink); }
-.tg-card .tg-btn:hover .tg-ico, .tg-card .tg-btn:hover .btn { box-shadow: 3px 3px 0 var(--ink); }
 .tg-btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
 
 /* cream card in place of a form: what to send in the first message */
@@ -1409,10 +1403,10 @@ dl.req dt { font: 800 14px var(--cond); text-transform: uppercase; letter-spacin
 @media (max-width: 900px) { .cp-dark { grid-template-columns: minmax(0, 1fr); min-height: 0; } .cp-card { width: min(320px, 86%); margin-top: 30px; } }
 @media (max-width: 760px) { .cp-red { padding: 64px 18px 300px; margin-bottom: 60px; } .cp-red .chief { height: 250px; bottom: -20px; } .cp-red .chief.l { left: 4%; } .cp-red .chief.r { right: 4%; } .cp-red .lead { font-size: 17px; } }
 .cp-red .tg-btn .btn { background: var(--ink); border-color: var(--ink); color: var(--cream); }
-.cp-red .tg-btn .tg-ico { border-color: var(--ink); }
-.cp-red .tg-btn .tg-ico, .cp-red .tg-btn .btn { box-shadow: 6px 6px 0 var(--cream); }
-.cp-red .tg-btn:hover .tg-ico, .cp-red .tg-btn:hover .btn { box-shadow: 3px 3px 0 var(--cream); }
 .tg-card { align-self: start; }
 
 /* advertisers: the long word "рекламодателей" must fit the 380 px column */
 #qa .faq h2 { font-size: clamp(40px, 4.2vw, 52px); }
+/* Telegram button: ink shadows on cream cards, cream shadows on the red panel */
+.tg-card .tg-btn .btn { box-shadow: 6px 6px 0 var(--ink); } .tg-card .tg-btn:hover .btn { box-shadow: 3px 3px 0 var(--ink); }
+.cp-red .tg-btn .btn { box-shadow: 6px 6px 0 var(--cream); } .cp-red .tg-btn:hover .btn { box-shadow: 3px 3px 0 var(--cream); }
