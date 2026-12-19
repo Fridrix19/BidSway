@@ -38,9 +38,10 @@ $('#plM').addEventListener('click', e => { const b = e.target.closest('button');
 $('#plGeo').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; const k = b.dataset.g; pl.geo.has(k) ? pl.geo.delete(k) : pl.geo.add(k); b.setAttribute('aria-pressed', pl.geo.has(k)); plan(); });
 $('#plFtd').addEventListener('input', e => { pl.ftd = +e.target.value; plan(); });
 $('#plSend').addEventListener('click', () => {
-  const st = $('#plStamp'); st.textContent = 'Передано'; st.classList.add('sent'); if (motion) { st.classList.remove('slamme'); void st.offsetWidth; st.classList.add('slamme'); }
-  $('#bTask').value = `${$('#plName').textContent}: ${VERT[pl.v].toLowerCase()}, ${pl.m}, рынки — ${[...pl.geo].join(', ')}. Цель ${pl.ftd} FTD в месяц.`;
-  setTimeout(() => { $('#brief').scrollIntoView({ behavior: motion ? 'smooth' : 'auto' }); $('#bCo').focus({ preventScroll: true }); }, motion ? 600 : 0);
+  const st = $('#plStamp'); st.textContent = 'Скопировано'; st.classList.add('sent'); if (motion) { st.classList.remove('slamme'); void st.offsetWidth; st.classList.add('slamme'); }
+  const txt = `${$('#plName').textContent}: ${VERT[pl.v].toLowerCase()}, ${pl.m}, рынки — ${[...pl.geo].join(', ')}. Цель ${pl.ftd} FTD в месяц.`;
+  (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => toast('План скопирован — вставьте его в чат с менеджером.'), () => toast(txt));
+  setTimeout(() => $('#brief').scrollIntoView({ behavior: motion ? 'smooth' : 'auto' }), motion ? 600 : 0);
 });
 plan();
 
@@ -65,15 +66,4 @@ function fn(i) {
 $$('#funnel button').forEach(b => { const go = () => fn(+b.dataset.i); b.addEventListener('click', go); b.addEventListener('mouseenter', go); b.addEventListener('focus', go); });
 fn(1);
 
-// brief form
-$('#briefForm').addEventListener('submit', e => {
-  e.preventDefault(); const f = e.target, co = $('#bCo').value.trim(), ct = $('#bCt').value.trim();
-  const ok = /^@[A-Za-z0-9_]{5,32}$/.test(ct) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ct);
-  const err = !co ? ['bCo', 'Укажите компанию или бренд.'] : !ok ? ['bCt', 'Нужен ник в Telegram (@username) или почта.'] : null;
-  if (err) return BS.shake(f, $('#' + err[0]), err[1], $('#bErr'));
-  $('#bErr').textContent = '';
-  BS.send('brief', { company: co, site: $('#bSite').value.trim(), contact: ct, task: $('#bTask').value.trim() }, f).then(() => {
-    $('#bDone').textContent = `Бриф от ${co} принят. Менеджер свяжется с вами: ${ct}.`; $('#briefBox').classList.add('ok');
-  }).catch(() => {});
-});
 }

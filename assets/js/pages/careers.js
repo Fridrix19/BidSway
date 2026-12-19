@@ -18,18 +18,9 @@ $$('.job').forEach(d => { const s = d.querySelector('summary'), b = d.querySelec
     if (d.open) b.animate([{ height: b.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 240, easing: 'ease-in' }).onfinish = () => d.open = false;
     else { d.open = true; b.animate([{ height: '0px', opacity: 0 }, { height: b.offsetHeight + 'px', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,.9,.25,1)' }); } }); });
 
-// form
-$('#jJob').innerHTML = JOBS.map(j => `<option value="${j.id}">${j.t}</option>`).join('') + '<option value="other">Другое — расскажу сам</option>';
+// "Откликнуться" in a vacancy scrolls to the Telegram card
 $('#jobList').addEventListener('click', e => { const b = e.target.closest('[data-apply]'); if (!b) return;
-  $('#jJob').value = b.dataset.apply; $('#apply-job').scrollIntoView({ behavior: motion ? 'smooth' : 'auto' }); setTimeout(() => $('#jTg').focus({ preventScroll: true }), motion ? 600 : 0);
-  if (motion) $('#jJob').animate([{ background: 'var(--red)', color: 'var(--cream)' }, { background: 'var(--white)', color: 'var(--ink)' }], { duration: 900, delay: 500 }); });
-$('#jobForm').addEventListener('submit', e => { e.preventDefault(); const f = e.target, tg = $('#jTg').value.trim().replace(/^@?/, '@');
-  if (!/^@[A-Za-z0-9_]{5,32}$/.test(tg)) return BS.shake(f, $('#jTg'), 'Нужен ник в Telegram: от 5 символов, латиница, цифры и подчёркивание.', $('#jErr'));
-  const job = $('#jJob').selectedOptions[0].textContent;
-  $('#jErr').textContent = '';
-  BS.send('job', { vacancy: $('#jJob').value, telegram: tg, link: $('#jLink').value.trim(), about: $('#jAbout').value.trim() }, f).then(() => {
-    $('#jDone').textContent = `Отклик на «${job}» принят. Леди Икс напишет вам: ${tg}.`; $('#briefBox').classList.add('ok');
-  }).catch(() => {}); });
+  $('#apply-job').scrollIntoView({ behavior: motion ? 'smooth' : 'auto' }); });
 
 // 03 process line fills on scroll
 const line = $('#launchLine'), steps = $$('#launchLine li');

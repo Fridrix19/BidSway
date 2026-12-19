@@ -51,7 +51,8 @@ const P = {
   faq: ['FAQ', BS_ROOT + 'faq/'], contacts: ['Контакты', BS_ROOT + 'contacts/']
 };
 const agency = ['about', 'team', 'careers'];
-const JOIN = $('#join') ? '#join' : BS_ROOT + '#join';
+const JOIN = BS_ROOT + 'partner/';
+const TG = esc(CFG.links.tgManager);
 const A = k => `<a href="${P[k][1]}"${k === page ? ' aria-current="page"' : ''}>${P[k][0]}</a>`;
 const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 
@@ -72,19 +73,18 @@ if (hdr) {
 <header class="wrap nav" id="nav">
   <a class="logo-link" href="${BS_ROOT}" aria-label="BidSway — на главную"><img class="logo" src="${BS_ROOT}assets/img/wordmark-dark.svg" alt="BID$WAY" width="110" height="30"></a>
   <ul class="menu">
-    <li>${A('offers')}</li><li>${A('aff')}</li><li>${A('adv')}</li>
+    <li>${A('aff')}</li><li>${A('adv')}</li>
     <li class="dd${agency.includes(page) ? ' on' : ''}"><button type="button" aria-expanded="false" aria-controls="ddAgency">Агентство <i aria-hidden="true"></i></button>
       <div class="dd-panel" id="ddAgency"><span class="dd-tab">Отдел кадров</span>${agency.map(A).join('')}</div></li>
-    <li>${A('media')}</li><li>${A('faq')}</li>
+    <li>${A('media')}</li>
   </ul>
-  <a class="login" href="${esc(CFG.cabinet.login)}">Войти</a>
-  <a class="btn" href="${JOIN}">Стать агентом</a>
+  <a class="btn" href="${JOIN}">Стать партнёром</a>
   <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="msheet"><span></span><span></span><span></span></button>
 </header>
 <div class="msheet" id="msheet" hidden>
   <div class="msheet-top"><img src="${BS_ROOT}assets/img/wordmark-dark.svg" alt="BID$WAY"><button class="msheet-x" type="button" aria-label="Закрыть меню">×</button></div>
-  <nav aria-label="Все разделы"><ol>${Object.keys(P).map(k => `<li>${A(k)}</li>`).join('')}</ol></nav>
-  <div class="msheet-bot"><a class="btn btn--red" href="${JOIN}">Стать агентом</a><a class="login" href="${esc(CFG.cabinet.login)}">Войти</a></div>
+  <nav aria-label="Все разделы"><ol>${Object.keys(P).filter(k => k !== 'offers').map(k => `<li>${A(k)}</li>`).join('')}</ol></nav>
+  <div class="msheet-bot"><a class="btn btn--red" href="${JOIN}">Стать партнёром</a><a class="login" href="${TG}" target="_blank" rel="noopener noreferrer">Написать в&nbsp;Telegram</a></div>
 </div>`;
   document.querySelectorAll('.msheet li').forEach((li, i) => li.style.setProperty('--i', i));
 }
@@ -93,10 +93,10 @@ const main = $('main'); if (main && !main.id) main.id = 'main';
 /* ---------- footer ---------- */
 const ftr = $('#ftr');
 if (ftr) ftr.outerHTML = `<footer><div class="wrap">
-  <div class="cols"><div><a href="${BS_ROOT}"><img src="${BS_ROOT}assets/img/wordmark-dark.svg" alt="BID$WAY"></a><p class="ftr-about">CPA-сеть для iGaming. Агентство, где ваш трафик — главное задание.</p></div>
-    <div><h4>Вебмастерам</h4><ul><li>${A('offers')}</li><li>${A('aff')}</li><li>${A('faq')}</li></ul></div>
+  <div class="cols"><div><a href="${BS_ROOT}"><img src="${BS_ROOT}assets/img/wordmark-dark.svg" alt="BID$WAY"></a><p class="ftr-about">CPA-сеть для media buyers: iGaming и&nbsp;betting офферы, персональный affiliate-менеджер.</p></div>
+    <div><h4>Партнёрам</h4><ul><li>${A('aff')}</li><li><a href="${JOIN}">Стать партнёром</a></li><li>${A('faq')}</li></ul></div>
     <div><h4>Агентство</h4><ul><li>${A('about')}</li><li>${A('team')}</li><li>${A('careers')}</li><li>${A('media')}</li></ul></div>
-    <div><h4>Связь</h4><ul><li>${A('adv')}</li><li>${A('contacts')}</li><li>${ext(CFG.links.telegramChannel, 'Telegram-канал')}</li></ul></div></div>
+    <div><h4>Связь</h4><ul><li>${A('adv')}</li><li><a href="${BS_ROOT}brand/">Трафик на&nbsp;бренд</a></li><li>${A('contacts')}</li><li>${ext(CFG.links.telegramChannel, 'Telegram-канал')}</li></ul></div></div>
   <div class="fine"><span>© ${new Date().getFullYear()} BidSway. Все операции засекречены, кроме выплат.</span>
     <span class="legal"><a href="${BS_ROOT}privacy/">Политика конфиденциальности</a><a href="${BS_ROOT}terms/">Условия</a><a href="${BS_ROOT}cookies/">Cookies</a></span></div>
 </div></footer>`;
@@ -182,53 +182,15 @@ document.querySelectorAll('main .redact').forEach(r => {
   const open = () => r.classList.add('open'); r.addEventListener('click', open); r.addEventListener('keydown', e => e.key === 'Enter' && open());
 });
 
-/* ---------- forms ---------- */
-const loadedAt = Date.now();
-// Adds a hidden trap field: bots fill it, people never see it.
-document.querySelectorAll('form[data-form]').forEach(f => f.insertAdjacentHTML('beforeend', '<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">'));
-const isBot = form => (form.querySelector('.hp') || {}).value || Date.now() - loadedAt < 2500;
-
-async function send(kind, payload, form) {
-  if (form && isBot(form)) return true;
-  const btn = form && form.querySelector('[type=submit]');
-  if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
-  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), CFG.timeoutMs);
-  try {
-    const r = await fetch(CFG.api[kind], {
-      method: 'POST', credentials: 'same-origin', signal: ctrl.signal,
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...payload, page: location.pathname, sentAt: new Date().toISOString() })
-    });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return true;
-  } catch (e) {
-    toast('Не получилось отправить. Попробуйте ещё раз или напишите нам в Telegram.');
-    throw e;
-  } finally {
-    clearTimeout(timer);
-    if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
-  }
-}
-const shake = (form, field, msg, out) => { form.classList.remove('bad'); void form.offsetWidth; form.classList.add('bad'); if (out) out.textContent = msg; if (field) field.focus(); };
-
+/* ---------- Telegram buttons ---------- */
+// <a data-tg> anywhere: opens the manager chat from config.
+document.querySelectorAll('[data-tg]').forEach(a => { a.href = CFG.links.tgManager; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
 // forms that only drive the page (calculators, pickers) never submit
 document.querySelectorAll('form[data-local]').forEach(f => f.addEventListener('submit', e => e.preventDefault()));
-
-/* join form (home, webmasters) */
-const apply = $('#apply');
-if (apply) apply.addEventListener('submit', e => {
-  e.preventDefault(); const v = $('#tg').value.trim().replace(/^@?/, '@');
-  if (!/^@[A-Za-z0-9_]{5,32}$/.test(v)) return shake(apply, $('#tg'), 'Нужен ник в Telegram: от 5 символов, латиница, цифры и подчёркивание.', $('#err'));
-  $('#err').textContent = '';
-  send('apply', { telegram: v }, apply).then(() => {
-    $('#done').textContent = `Добро пожаловать в агентство, ${v}. Агент напишет в Telegram в течение рабочего дня.`;
-    $('#final').classList.add('ok');
-  }).catch(() => {});
-});
 
 // readable department slugs for links: /team/#finance
 const DEPT_SLUG = { lead: 'leadership', aff: 'webmasters', biz: 'business', fin: 'finance', tech: 'tech', sup: 'support' };
 
-window.BS = { DEPT_SLUG, typeset, $, esc, clean, nb, hash, setHash, onRoute, toast, send, shake, observeReveal, P, CFG };
+window.BS = { DEPT_SLUG, typeset, $, esc, clean, nb, hash, setHash, onRoute, toast, observeReveal, P, CFG };
 window.toast = toast; window.observeReveal = observeReveal;
 })();

@@ -21,16 +21,4 @@ function duty() {
 }
 duty(); setInterval(duty, 1000);
 
-// topic
-$('#cTopic').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $$('#cTopic button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-// form
-$('#cForm').addEventListener('submit', e => { e.preventDefault(); const f = e.target, n = $('#cName').value.trim(), ct = $('#cCt').value.trim(), m = $('#cMsg').value.trim();
-  const ok = /^@[A-Za-z0-9_]{5,32}$/.test(ct) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ct);
-  const err = !n ? ['cName', 'Как к вам обращаться?'] : !ok ? ['cCt', 'Нужен ник в Telegram (@username) или почта.'] : m.length < 5 ? ['cMsg', 'Напишите пару слов о деле.'] : null;
-  if (err) return BS.shake(f, $('#' + err[0]), err[1], $('#cErr'));
-  const topic = $('#cTopic [aria-pressed=true]').textContent;
-  $('#cErr').textContent = '';
-  BS.send('contact', { topic, name: n, contact: ct, message: m }, f).then(() => {
-    $('#cDone').textContent = `Шифровка «${topic}» от ${n} доставлена. Ответ придёт: ${ct}.`; $('#briefBox').classList.add('ok');
-  }).catch(() => {}); });
 }

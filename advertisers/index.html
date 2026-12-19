@@ -57,7 +57,7 @@
         <h4>Источники под&nbsp;ваши рынки</h4>
         <div class="src" id="plSrc"></div>
         <p class="pl-note" id="plNote"></p>
-        <div class="acts"><button class="btn btn--red" type="button" id="plSend">Передать план агенту</button><span class="small">Предварительный расчёт, уточним на&nbsp;созвоне</span></div>
+        <div class="acts"><button class="btn btn--red" type="button" id="plSend">Скопировать план</button><span class="small">Предварительный расчёт, уточним на&nbsp;созвоне</span></div>
       </div>
     </div>
   </section>
@@ -113,20 +113,17 @@
   <section class="wrap" id="brief">
     <div class="brief reveal" id="briefBox">
       <div class="brief-l">
-        <h2>Бриф <em>на&nbsp;операцию</em></h2>
-        <p>Заполните четыре поля&nbsp;— менеджер по&nbsp;работе с&nbsp;брендами ответит в&nbsp;течение рабочего дня.</p>
+        <h2>Обсудим <em>запуск</em></h2>
+        <p>Формы не&nbsp;заполняем: менеджер по&nbsp;работе с&nbsp;брендами на&nbsp;связи в&nbsp;Telegram и&nbsp;отвечает в&nbsp;течение рабочего дня.</p>
         <div class="contact"><img src="../assets/img/cast/04-bizdev-m-01.webp" alt=""><div><span>Ваш менеджер</span><b>Улыбка</b><em>Бизнес-девелопер</em></div></div>
         <img class="brief-chief" src="../assets/img/pose/pose-03.webp" alt="Шеф с портфелем">
       </div>
-      <form class="brief-f" id="briefForm" data-form="brief" method="post" novalidate>
-        <label>Компания или&nbsp;бренд<input maxlength="160" id="bCo" name="bCo" autocomplete="organization" placeholder="Название бренда"></label>
-        <label>Сайт<input maxlength="160" id="bSite" name="bSite" inputmode="url" placeholder="example.com"></label>
-        <label>Telegram или&nbsp;почта<input maxlength="160" id="bCt" name="bCt" placeholder="@manager или mail@example.com"></label>
-        <label>Задача<textarea maxlength="2000" id="bTask" name="bTask" rows="4" placeholder="ГЕО, ставка, объём, сроки"></textarea></label>
-        <p class="err" id="bErr" role="alert"></p>
-        <button class="btn btn--red" type="submit">Отправить бриф</button>
-        <div class="ok-stamp" aria-hidden="true">Бриф принят</div><p class="done" id="bDone"></p>
-      </form>
+      <div class="tg-card">
+        <h3>Что написать менеджеру</h3>
+        <ol><li><span><b>Бренд и&nbsp;сайт</b>Название, вертикаль, ссылка на&nbsp;продукт.</span></li><li><span><b>ГЕО и&nbsp;модель</b>Рынки, CPA или&nbsp;RevShare, ставка.</span></li><li><span><b>Объём и&nbsp;сроки</b>Сколько FTD нужно и&nbsp;когда старт.</span></li></ol>
+        <a class="tg-btn" data-tg href="#"><span class="tg-ico"><img src="../favicon.svg" alt=""></span><span class="btn btn--red">Обсудить запуск</span></a>
+        <p class="note">План из&nbsp;конструктора выше копируется в&nbsp;буфер&nbsp;— просто вставьте его в&nbsp;чат.</p>
+      </div>
     </div>
   </section>
 </main>

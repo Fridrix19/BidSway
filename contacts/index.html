@@ -57,20 +57,17 @@
   <section class="wrap" id="write">
     <div class="brief reveal" id="briefBox">
       <div class="brief-l">
-        <h2>Шифровка <em>в&nbsp;штаб</em></h2>
-        <p>Если не&nbsp;знаете, кому писать,&nbsp;— оставьте сообщение здесь. Шеф лично распределит его&nbsp;в&nbsp;нужный отдел.</p>
+        <h2>Напишите <em>напрямую</em></h2>
+        <p>Не&nbsp;знаете, кому писать? Напишите менеджеру в&nbsp;Telegram&nbsp;— он передаст вопрос в&nbsp;нужный отдел.</p>
         <dl class="req"><dt>Компания</dt><dd>BidSway (реквизиты по&nbsp;запросу)</dd><dt>Формат</dt><dd>Удалённая команда, 6&nbsp;отделов</dd><dt>Ответ</dt><dd>В&nbsp;течение рабочего дня</dd></dl>
         <img class="brief-chief" src="../assets/img/pose/pose-02.webp" alt="Шеф агентства на телефоне">
       </div>
-      <form class="brief-f" id="cForm" data-form="contact" method="post" novalidate>
-        <fieldset class="topic"><legend>Тема</legend><div class="seg" id="cTopic"><button type="button" aria-pressed="true">Вебмастер</button><button type="button" aria-pressed="false">Рекламодатель</button><button type="button" aria-pressed="false">Пресса</button><button type="button" aria-pressed="false">Другое</button></div></fieldset>
-        <label>Как&nbsp;к&nbsp;вам обращаться<input maxlength="160" id="cName" name="cName" autocomplete="name" placeholder="Имя или кодовое имя"></label>
-        <label>Telegram или&nbsp;почта<input maxlength="160" id="cCt" name="cCt" placeholder="@username или mail@example.com"></label>
-        <label>Сообщение<textarea maxlength="2000" id="cMsg" name="cMsg" rows="4" placeholder="Коротко, по делу"></textarea></label>
-        <p class="err" id="cErr" role="alert"></p>
-        <button class="btn btn--red" type="submit">Отправить шифровку</button>
-        <div class="ok-stamp" aria-hidden="true">Доставлено</div><p class="done" id="cDone"></p>
-      </form>
+      <div class="tg-card">
+        <h3>Как быстрее получить ответ</h3>
+        <ol><li><span><b>Кто вы</b>Вебмастер, рекламодатель, пресса или&nbsp;другое.</span></li><li><span><b>Суть вопроса</b>Коротко и&nbsp;по&nbsp;делу, со&nbsp;ссылками.</span></li><li><span><b>Срок</b>Если вопрос срочный&nbsp;— так и&nbsp;напишите.</span></li></ol>
+        <a class="tg-btn" data-tg href="#"><span class="tg-ico"><img src="../favicon.svg" alt=""></span><span class="btn btn--red">Написать в&nbsp;Telegram</span></a>
+        
+      </div>
     </div>
   </section>
 </main>

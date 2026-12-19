@@ -1345,25 +1345,67 @@ dl.req dt { font: 800 14px var(--cond); text-transform: uppercase; letter-spacin
 [data-lottie] svg + .lot-still, .lot-still + svg { position: absolute; inset: 0; }
 
 /* ---------- login / signup ---------- */
-.auth-page { padding-bottom: 80px; }
-.auth h1 { margin: 0 0 16px; font: 900 clamp(52px, 6vw, 92px)/.86 var(--cond); text-transform: uppercase; } .auth h1 em { display: block; color: var(--ink); font-style: italic; }
-.auth .brief-l { min-height: 620px; }
-.auth-alt { font: 700 17px var(--text) !important; } .auth-alt a { color: var(--cream); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.auth .brief-f { align-self: start; }
-.auth .btn--red { justify-self: stretch; }
-.pw { position: relative; display: block; } .pw input { width: 100%; padding-right: 54px; }
-.pw-eye { position: absolute; right: 6px; top: 50%; translate: 0 -50%; width: 42px; height: 42px; border: 0; background: transparent; cursor: pointer; color: var(--ink); }
-.pw-eye::before { content: ""; position: absolute; inset: 0; margin: auto; width: 24px; height: 24px; background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E") center / contain no-repeat; }
-.pw-eye[aria-pressed=true]::after { content: ""; position: absolute; left: 50%; top: 50%; width: 28px; height: 3px; background: currentColor; border-radius: 2px; translate: -50% -50%; rotate: -45deg; }
-.pw-eye:focus-visible { outline: 3px solid var(--red); }
-.brief-f .chk { display: flex; gap: 10px; align-items: flex-start; font: 600 15px/1.4 var(--text); text-transform: none; letter-spacing: 0; cursor: pointer; }
-.brief-f .chk input { flex: none; width: 22px; height: 22px; margin: 0; padding: 0; accent-color: var(--red); border: 0; }
-.brief-f .chk a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.brief-f.bad .chk input:focus { outline: 3px solid var(--red); outline-offset: 2px; }
-.auth-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.auth-link { font: 700 15px var(--text); color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.auth-note { margin: 0; font: 21px/1.3 var(--reply); color: var(--navy); } .auth-note:empty { display: none; }
-@media (max-width: 1000px) { .auth .brief-l { min-height: 0; } }
-@media (max-width: 600px) { .auth h1 { font-size: min(64px, 15vw); } }
+
+/* ---------- hero: "Ты льёшь. Мы масштабируем." (longer second line) ---------- */
+.hero h1 { font-size: calc(min(1200px, 100vw - 48px) / 8.7); }
+@media (max-width: 760px) { .hero h1 { font-size: calc((100vw - 48px) / 6.9); white-space: normal; } }
+
+/* ---------- Telegram button: brand tile + button (the site collects no data) ---------- */
+.tg-btn { display: inline-flex; align-items: stretch; gap: 8px; text-decoration: none; }
+.tg-btn .tg-ico { display: grid; place-items: center; width: 58px; flex: none; background: var(--cream); border: var(--line) solid var(--ink); border-radius: 2px; box-shadow: 6px 6px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.tg-btn .tg-ico img { width: 34px; height: 34px; }
+.tg-btn .btn { box-shadow: 6px 6px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+.tg-btn:hover .tg-ico, .tg-btn:hover .btn { transform: translate(3px, 3px); box-shadow: 3px 3px 0 var(--ink); }
+.tg-btn:focus-visible { outline: 3px solid var(--cream); outline-offset: 6px; }
+.on-dark .tg-btn .tg-ico, .on-dark .tg-btn .btn { box-shadow: 6px 6px 0 var(--red); }
+.on-dark .tg-btn:hover .tg-ico, .on-dark .tg-btn:hover .btn { box-shadow: 3px 3px 0 var(--red); }
+
+/* cream card in place of a form: what to send in the first message */
+.tg-card { margin: 50px 50px 50px 0; padding: 34px; background: var(--cream); color: var(--ink); box-shadow: 10px 10px 0 var(--ink); display: grid; gap: 18px; align-content: start; }
+.tg-card h3 { margin: 0; font: 900 30px/.95 var(--cond); text-transform: uppercase; }
+.tg-card ol { margin: 0; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 12px; }
+.tg-card li { counter-increment: q; display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; font: 600 16px/1.45 var(--text); }
+.tg-card li::before { content: counter(q); display: grid; place-items: center; width: 34px; height: 34px; background: var(--red); color: var(--cream); font: 900 18px var(--cond); border: 3px solid var(--ink); }
+.tg-card li b { display: block; font: 800 17px var(--cond); text-transform: uppercase; letter-spacing: .03em; }
+.tg-card .tg-btn { margin-top: 8px; justify-self: start; }
+.tg-card .note { margin: 0; font: 500 14px/1.5 var(--text); opacity: .7; }
+.final .tg-btn { margin-bottom: 10px; }
+@media (max-width: 1000px) { .tg-card { margin: 0 24px 56px; } }
+@media (max-width: 600px) { .tg-card { margin: 0 14px 50px; padding: 26px 18px; } .tg-btn { width: 100%; } .tg-btn .btn { flex: 1; } }
+
+/* ---------- contact pages: /partner/ and /brand/ ---------- */
+.cp { position: relative; overflow: hidden; }
+.cp-red { margin: 10px auto 90px; padding: 90px 24px 70px; background: var(--red); clip-path: var(--torn); text-align: center; }
+.cp-red::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--ink) 1.5px, transparent 1.8px); background-size: 12px 12px; opacity: .14; }
+.cp-red > * { position: relative; }
+.cp h1 { margin: 0 0 26px; font: 900 clamp(64px, 11vw, 168px)/.84 var(--cond); text-transform: uppercase; color: var(--cream); text-shadow: 6px 6px 0 var(--ink); }
+.cp h1 em { display: block; font-style: italic; color: var(--ink); text-shadow: 6px 6px 0 var(--cream); }
+.cp-red .lead { max-width: 560px; margin: 0 auto 34px; font: 500 19px/1.55 var(--text); }
+.cp-red .who { display: inline-block; margin-bottom: 22px; padding: 6px 14px; background: var(--ink); color: var(--cream); font: 800 15px var(--cond); text-transform: uppercase; letter-spacing: .08em; transform: rotate(-2deg); }
+.cp-red .chief { position: absolute; bottom: -24px; height: 380px; filter: drop-shadow(7px 0 0 var(--ink)); pointer-events: none; }
+.cp-red .chief.l { left: max(10px, calc(50% - 620px)); } .cp-red .chief.r { right: max(10px, calc(50% - 620px)); }
+.cp-pts { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 40px auto 0; padding: 0; list-style: none; max-width: 760px; }
+.cp-pts li { padding: 10px 16px; background: var(--cream); color: var(--ink); border: 3px solid var(--ink); font: 800 16px var(--cond); text-transform: uppercase; letter-spacing: .03em; box-shadow: 4px 4px 0 var(--ink); }
+.cp-red .tg-btn { justify-content: center; }
+.cp-dark { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; min-height: 620px; padding: 40px 0 90px; }
+.cp-dark .eyebrow { display: block; margin-bottom: 18px; font: 800 18px var(--cond); color: var(--red); text-transform: uppercase; letter-spacing: .06em; }
+.cp-dark h1 { color: var(--cream); text-shadow: 6px 6px 0 var(--red); font-size: clamp(60px, 8vw, 128px); }
+.cp-dark h1 em { color: var(--red); text-shadow: 6px 6px 0 var(--navy-2); }
+.cp-dark .lead { max-width: 520px; margin: 0 0 34px; font: 500 18px/1.55 var(--text); opacity: .9; }
+.cp-dark ul.chk { margin: 0 0 36px; padding: 0; list-style: none; display: grid; gap: 12px; }
+.cp-dark ul.chk li { display: flex; gap: 12px; align-items: center; font: 600 17px var(--text); } .cp-dark ul.chk img { width: 34px; height: 34px; flex: none; }
+.cp-card { position: relative; justify-self: center; width: min(400px, 100%); aspect-ratio: 5 / 7; }
+.cp-card .bk { position: absolute; inset: 0; background: var(--red); border: 4px solid var(--ink); transform: rotate(-8deg) translate(-30px, 10px); box-shadow: 10px 10px 0 var(--ink); }
+.cp-card .fr { position: absolute; inset: 0; display: grid; grid-template-rows: auto 1fr auto; background: var(--cream); border: 4px solid var(--ink); transform: rotate(4deg); box-shadow: 12px 12px 0 var(--ink); overflow: hidden; color: var(--ink); }
+.cp-card .fr .top { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 4px solid var(--ink); font: 800 15px var(--cond); text-transform: uppercase; letter-spacing: .06em; }
+.cp-card .fr .top img { width: 34px; height: 34px; }
+.cp-card .fr .pic { position: relative; background: var(--navy); background-image: repeating-conic-gradient(from 0deg at 50% 70%, var(--navy) 0 7.5deg, var(--navy-2) 7.5deg 15deg); }
+.cp-card .fr .pic img { position: absolute; left: 50%; bottom: 0; height: 96%; transform: translateX(-50%); filter: drop-shadow(6px 0 0 var(--ink)); }
+.cp-card .fr .tape { padding: 12px 18px; background: var(--red); color: var(--cream); border-top: 4px solid var(--ink); font: 900 30px var(--cond); text-transform: uppercase; text-align: center; letter-spacing: .02em; }
+@media (max-width: 1100px) { .cp-red .chief { height: 260px; opacity: .9; } .cp-red .chief.l { left: -40px; } .cp-red .chief.r { right: -40px; } }
+@media (max-width: 900px) { .cp-dark { grid-template-columns: minmax(0, 1fr); min-height: 0; } .cp-card { width: min(320px, 86%); margin-top: 30px; } }
+@media (max-width: 760px) { .cp-red { padding: 64px 18px 300px; margin-bottom: 60px; } .cp-red .chief { height: 250px; bottom: -20px; } .cp-red .chief.l { left: 4%; } .cp-red .chief.r { right: 4%; } .cp-red .lead { font-size: 17px; } }
+.cp-red .tg-btn .btn { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.cp-red .tg-btn .tg-ico, .cp-red .tg-btn .btn { box-shadow: 6px 6px 0 var(--cream); }
+.cp-red .tg-btn:hover .tg-ico, .cp-red .tg-btn:hover .btn { box-shadow: 3px 3px 0 var(--cream); }
+.tg-card { align-self: start; }

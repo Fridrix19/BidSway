@@ -68,19 +68,16 @@
     <div class="brief reveal" id="briefBox">
       <div class="brief-l">
         <h2>Отклик <em>в&nbsp;агентство</em></h2>
-        <p>Выберите вакансию и&nbsp;оставьте Telegram. Резюме не&nbsp;обязательно&nbsp;— хватит ссылки на&nbsp;LinkedIn, портфолио или&nbsp;пары строк о&nbsp;себе.</p>
+        <p>Откликайтесь в&nbsp;Telegram. Резюме не&nbsp;обязательно&nbsp;— хватит ссылки на&nbsp;LinkedIn, портфолио или&nbsp;пары строк о&nbsp;себе.</p>
         <div class="contact"><img src="../assets/img/cast/01-chief-f-01.webp" alt=""><div><span>Разбирает отклики</span><b>Леди Икс</b><em>Заместитель шефа</em></div></div>
         <img class="brief-chief" src="../assets/img/pose/pose-01.webp" alt="Шеф указывает на вас">
       </div>
-      <form class="brief-f" id="jobForm" data-form="job" method="post" novalidate>
-        <label>Вакансия<select id="jJob" name="jJob"></select></label>
-        <label>Telegram<input maxlength="160" id="jTg" name="jTg" placeholder="@username" autocomplete="off"></label>
-        <label>Ссылка на&nbsp;резюме или&nbsp;портфолио<input maxlength="160" id="jLink" name="jLink" inputmode="url" placeholder="linkedin.com/in/…"></label>
-        <label>Пара строк о&nbsp;себе<textarea maxlength="2000" id="jAbout" name="jAbout" rows="3" placeholder="Опыт, ГЕО, чем гордитесь"></textarea></label>
-        <p class="err" id="jErr" role="alert"></p>
-        <button class="btn btn--red" type="submit">Отправить отклик</button>
-        <div class="ok-stamp" aria-hidden="true">Отклик принят</div><p class="done" id="jDone"></p>
-      </form>
+      <div class="tg-card">
+        <h3>Что прислать</h3>
+        <ol><li><span><b>Вакансия</b>Название из&nbsp;списка выше или&nbsp;«другое».</span></li><li><span><b>Резюме</b>Ссылка на&nbsp;LinkedIn, портфолио или&nbsp;пара строк о&nbsp;себе.</span></li><li><span><b>Опыт</b>ГЕО, вертикали, чем гордитесь.</span></li></ol>
+        <a class="tg-btn" data-tg href="#"><span class="tg-ico"><img src="../favicon.svg" alt=""></span><span class="btn btn--red">Откликнуться в&nbsp;Telegram</span></a>
+        
+      </div>
     </div>
   </section>
 </main>
