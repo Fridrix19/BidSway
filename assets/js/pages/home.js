@@ -7,40 +7,6 @@ const motion = window.MOTION;
 const team = [['Рыжая', 'Аффилейт-менеджер', '02-affiliate-f', 'agent-02'], ['Улыбка', 'Бизнес-девелопер', '04-bizdev-m', 'agent-04'], ['Кремень', 'Сеньор-менеджер', '03-senior-f', ''], ['Пиксель', 'Техник', '06-tech-m', ''], ['Связь', 'Саппорт', '07-support-f', 'agent-07']];
 $('#teamGrid').innerHTML = team.map(([n, r, c, h]) => `<div class="mem">${h ? `<img src="${BS_ROOT}assets/img/ht/${h}.webp" alt=""><img class="c" src="${BS_ROOT}assets/img/cast/${c}-01.webp" alt="">` : `<img src="${BS_ROOT}assets/img/cast/${c}-01.webp" alt="" class="gray"><img class="c" src="${BS_ROOT}assets/img/cast/${c}-01.webp" alt="">`}<div class="lab"><b>${n}</b><span>${r}</span><em>Написать в Telegram →</em></div><a href="${BS_ROOT}team/#${(TEAM.find(t => t.code === n) || {}).id || ''}" aria-label="Агент ${n}, ${r}"></a></div>`).join('');
 
-// offers: six on the home page, all of them on /offers/
-const offers = OFFERS.slice(0, 6);
-$('#cases').innerHTML = offers.map(caseCard).join('');
-$('#allN').textContent = OFFERS.length;
-document.querySelectorAll('#filters button').forEach(b => { const n = b.dataset.f === 'all' ? offers.length : offers.filter(o => o.v === b.dataset.f).length; b.insertAdjacentHTML('beforeend', `<sup>${n}</sup>`); });
-$('#filters').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-  document.querySelectorAll('#filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  const cards = [...document.querySelectorAll('.case')], before = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
-  cards.forEach(c => c.hidden = b.dataset.f !== 'all' && c.dataset.v !== b.dataset.f);
-  if (!motion) return;
-  cards.filter(c => !c.hidden).forEach((c, i) => { const a = before.get(c), z = c.getBoundingClientRect();
-    if (a.width) c.animate([{ translate: `${a.left - z.left}px ${a.top - z.top}px` }, { translate: '0 0' }], { duration: 450, easing: 'cubic-bezier(.2,.9,.25,1)' });
-    else c.animate([{ opacity: 0, scale: .9 }, { opacity: 1, scale: 1 }], { duration: 350, delay: i * 40, easing: 'ease-out', fill: 'backwards' }); });
-});
-
-// calculator: filled tracks, rolling sum, rank stamp
-let rate = 130, shown = 0, target = 0, raf = 0, lastRank = '';
-const ranks = [[0, 'Стажёр'], [50000, 'Агент'], [150000, 'Спецагент'], [400000, 'Резидент']];
-const fill = el => el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%');
-function roll() { shown += (target - shown) * .18; if (Math.abs(target - shown) < 1) shown = target; $('#sum').textContent = fmt(shown) + ' $'; if (shown !== target) raf = requestAnimationFrame(roll); }
-function calc() {
-  const clicks = +$('#clicks').value, cr = +$('#cr').value, deps = clicks * 30 * cr / 100;
-  $('#oClicks').textContent = fmt(clicks); $('#oCr').textContent = String(cr).replace('.', ',') + ' %';
-  fill($('#clicks')); fill($('#cr'));
-  target = deps * rate; cancelAnimationFrame(raf); if (motion && shown) roll(); else { shown = target; $('#sum').textContent = fmt(target) + ' $'; }
-  $('#sumNote').textContent = `${fmt(deps)} депозитов в месяц по ${rate} $. Выплаты — каждую неделю.`;
-  const r = ranks.filter(([m]) => target >= m).pop()[1];
-  if (r !== lastRank) { const el = $('#rank'); el.textContent = 'Ранг: ' + r; if (lastRank && motion) { el.classList.remove('slam'); void el.offsetWidth; el.classList.add('slam'); } lastRank = r; }
-}
-$('#clicks').addEventListener('input', calc); $('#cr').addEventListener('input', calc);
-$('#offer').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-  document.querySelectorAll('#offer button').forEach(x => x.setAttribute('aria-pressed', x === b)); rate = +b.dataset.rate; calc(); });
-calc();
-
 // stickers, reveals, counters
 // stickers: a still picture right away, the animation replaces it once it has loaded
 // (opened from disk, offline or on a failed request the still stays)
@@ -72,18 +38,6 @@ if (motion) {
   band.addEventListener('pointerleave', () => { mx = my = 0; requestAnimationFrame(paint); });
   addEventListener('scroll', () => { const y = Math.min(scrollY, 700) / 700; covers.forEach((c, i) => c.style.setProperty('--sy', (i % 2 ? 1 : -1) * y * 16 + 'px')); }, { passive: true });
 }
-
-// Chief's balloon: types a line, click for the next one
-const say = $('#say'), lines = ['Агентству нужен твой трафик. Ты в деле?', 'Выплаты каждую неделю. Без отговорок.', 'Личный агент уже ждёт в Telegram.', 'Офферы прямые. Посредники ликвидированы.', 'Это секретно. Но тебе скажу: ставки растут.'];
-let li = 0, typing = 0;
-say.setAttribute('role', 'button'); say.tabIndex = 0; say.setAttribute('aria-label', 'Следующая реплика Шефа');
-function type(text) { clearTimeout(typing); let i = 0; text = BS.nb(text); const hint = '<small>Нажмите — ещё</small>';
-  if (!motion) { say.innerHTML = text + hint; return; }
-  say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop');
-  (function t() { say.innerHTML = text.slice(0, ++i) + hint; if (i < text.length) typing = setTimeout(t, 30); })(); }
-const next = () => type(lines[li = (li + 1) % lines.length]);
-say.addEventListener('click', next); say.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), next()));
-if (motion) setTimeout(() => type(lines[0]), 1300); else type(lines[0]);
 
 // team cards tilt toward the cursor
 if (motion && matchMedia('(hover: hover)').matches) document.querySelectorAll('.mem').forEach(m => {

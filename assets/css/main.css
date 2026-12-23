@@ -1410,3 +1410,33 @@ dl.req dt { font: 800 14px var(--cond); text-transform: uppercase; letter-spacin
 /* Telegram button: ink shadows on cream cards, cream shadows on the red panel */
 .tg-card .tg-btn .btn { box-shadow: 6px 6px 0 var(--ink); } .tg-card .tg-btn:hover .btn { box-shadow: 3px 3px 0 var(--ink); }
 .cp-red .tg-btn .btn { box-shadow: 6px 6px 0 var(--cream); } .cp-red .tg-btn:hover .btn { box-shadow: 3px 3px 0 var(--cream); }
+
+/* ---------- december edits: no balloon, three stats, partner terms ---------- */
+.stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.adv h2 .hl { display: block; }
+.adv h2 { font-size: clamp(40px, 5.2vw, 78px); }
+.pay-models .sheet { padding: 40px 32px 44px; } .pay-models .sheet h3 { font-size: 56px; }
+.terms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 3px solid var(--cream); border-bottom: 3px solid var(--cream); }
+.terms div { padding: 26px 22px; border-left: 2px dashed rgba(245,229,190,.3); } .terms div:first-child { border-left: 0; }
+.terms dt { font: 500 15px var(--text); opacity: .75; margin-bottom: 10px; }
+.terms dd { margin: 0; font: 900 42px/1 var(--cond); text-transform: uppercase; } .terms dd.s { font-size: 24px; line-height: 1.1; }
+@media (max-width: 1000px) {
+  .stat { border-top: 0; } .stat:nth-child(3) { border-left: 2px dashed rgba(245,229,190,.3); }
+  .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); } .terms div:nth-child(3) { border-left: 0; } .terms div:nth-child(n+3) { border-top: 2px dashed rgba(245,229,190,.3); }
+}
+@media (max-width: 600px) {
+  .band { padding-top: 60px; }
+  .stat { padding: 20px 10px; } .stat:first-child { padding-left: 0; } .stat b { font-size: 40px; } .stat > span { font-size: 13px; }
+  .terms div { padding: 20px 14px; } .terms dd { font-size: 30px; } .terms dd.s { font-size: 19px; }
+}
+@media (min-width: 601px) { .manifest p { max-width: none; font-size: clamp(36px, 5vw, 72px); } .manifest .ln { white-space: nowrap; } }
+[data-page="aff"] .hero-acts { margin-bottom: 90px; }
+@media (max-width: 600px) { .adv { padding-top: 96px; } [data-page="aff"] .hero-acts { margin-bottom: 60px; } #tools .kit article + article { border-top: 2px dashed rgba(17,10,11,.25); } }
+.manifest .stick:nth-of-type(1), .manifest .stick:nth-of-type(3) { left: 1%; } .manifest .stick:nth-of-type(2), .manifest .stick:nth-of-type(4) { right: 1%; }
+
+/* Chief on covers and in articles: colour, waist up, face readable */
+.feat .cv img, .clip .cv img, .clip.red .cv img, .arc-card .pic img, .rd figure img, .rd figure.red img { filter: none; mix-blend-mode: normal; }
+.cover img[src*="/st/"] { height: 62%; bottom: 0; }
+/* figures go past the bottom edge: the files have a transparent strip under the bust */
+.feat .cv img, .clip .cv img, .arc-card .pic img, .rd figure img { bottom: -5%; }
+.cover img[src*="/st/"] { bottom: -4%; }

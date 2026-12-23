@@ -27,7 +27,7 @@ function plan() {
   $('#plSrc').innerHTML = src.length ? src.map(s => `<span>${s}</span>`).join('') : '<span class="no">Выберите рынок</span>';
   $('#plNote').textContent = nb(!g.length ? 'Без рынка план не собрать: отметьте хотя бы один.' :
     pl.m === 'RevShare' ? 'На RevShare тест дольше: смотрим не депозит, а доход с игрока за месяц.' :
-    ftd > 2500 ? 'Большая цель: подключим команды из рейтинга «Резидент» и разобьём кап по источникам.' :
+    ftd > 2500 ? 'Большая цель: подключим крупные команды и разобьём кап по источникам.' :
     'Начнём с тестового объёма, расширим кап на источниках, которые прошли KPI.');
   $('#plSend').disabled = !g.length;
   if (name !== lastName && lastName && motion) $('#plName').animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
