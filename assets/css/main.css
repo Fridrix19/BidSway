@@ -1440,3 +1440,10 @@ dl.req dt { font: 800 14px var(--cond); text-transform: uppercase; letter-spacin
 /* figures go past the bottom edge: the files have a transparent strip under the bust */
 .feat .cv img, .clip .cv img, .arc-card .pic img, .rd figure img { bottom: -5%; }
 .cover img[src*="/st/"] { bottom: -4%; }
+.ask-top { padding-bottom: 28px; }
+.p-hero h1.h-three { font-size: clamp(56px, 7.4vw, 108px); line-height: .9; } .h-three span { display: block; }
+@media (max-width: 600px) { .p-hero h1.h-three { font-size: min(52px, 12.6vw); } }
+.ag .ph img { bottom: -4%; }
+.ag.boss .ph img { bottom: -10%; }
+.cp-dark h1.h-three { font-size: clamp(52px, 5.8vw, 80px); line-height: .9; }
+@media (max-width: 600px) { .cp-dark h1.h-three { font-size: min(52px, 12.6vw); } }

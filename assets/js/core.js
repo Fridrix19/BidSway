@@ -48,9 +48,11 @@ window.plural = plural; window.caseCard = caseCard;
 const P = {
   home: ['Главная', BS_ROOT], offers: ['Офферы', BS_ROOT + 'offers/'], aff: ['Вебмастерам', BS_ROOT + 'webmasters/'], adv: ['Рекламодателям', BS_ROOT + 'advertisers/'],
   about: ['Об агентстве', BS_ROOT + 'about/'], team: ['Команда', BS_ROOT + 'team/'], careers: ['Вакансии', BS_ROOT + 'careers/'], media: ['Медиа', BS_ROOT + 'media/'],
-  faq: ['FAQ', BS_ROOT + 'faq/'], contacts: ['Контакты', BS_ROOT + 'contacts/']
+  faq: ['Остались вопросы?', BS_ROOT + 'faq/'], contacts: ['Контакты', BS_ROOT + 'contacts/']
 };
-const agency = ['about', 'team', 'careers'];
+const agency = ['about', 'team'];
+// pages that stay on the server but are hidden from the menus for now
+const HIDDEN = ['offers', 'careers', 'media'];
 const JOIN = BS_ROOT + 'partner/';
 const TG = esc(CFG.links.tgManager);
 const A = k => `<a href="${P[k][1]}"${k === page ? ' aria-current="page"' : ''}>${P[k][0]}</a>`;
@@ -75,15 +77,14 @@ if (hdr) {
   <ul class="menu">
     <li>${A('aff')}</li><li>${A('adv')}</li>
     <li class="dd${agency.includes(page) ? ' on' : ''}"><button type="button" aria-expanded="false" aria-controls="ddAgency">Агентство <i aria-hidden="true"></i></button>
-      <div class="dd-panel" id="ddAgency"><span class="dd-tab">Отдел кадров</span>${agency.map(A).join('')}</div></li>
-    <li>${A('media')}</li>
+      <div class="dd-panel" id="ddAgency"><span class="dd-tab">Отдел кадров</span>${agency.map(A).join('')}</div></li>
   </ul>
   <a class="btn" href="${JOIN}">Стать партнёром</a>
   <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="msheet"><span></span><span></span><span></span></button>
 </header>
 <div class="msheet" id="msheet" hidden>
   <div class="msheet-top"><img src="${BS_ROOT}assets/img/wordmark-dark.svg" alt="BID$WAY"><button class="msheet-x" type="button" aria-label="Закрыть меню">×</button></div>
-  <nav aria-label="Все разделы"><ol>${Object.keys(P).filter(k => k !== 'offers').map(k => `<li>${A(k)}</li>`).join('')}</ol></nav>
+  <nav aria-label="Все разделы"><ol>${Object.keys(P).filter(k => !HIDDEN.includes(k)).map(k => `<li>${A(k)}</li>`).join('')}</ol></nav>
   <div class="msheet-bot"><a class="btn btn--red" href="${JOIN}">Стать партнёром</a><a class="login" href="${TG}" target="_blank" rel="noopener noreferrer">Написать в&nbsp;Telegram</a></div>
 </div>`;
   document.querySelectorAll('.msheet li').forEach((li, i) => li.style.setProperty('--i', i));
@@ -95,8 +96,8 @@ const ftr = $('#ftr');
 if (ftr) ftr.outerHTML = `<footer><div class="wrap">
   <div class="cols"><div><a href="${BS_ROOT}"><img src="${BS_ROOT}assets/img/wordmark-dark.svg" alt="BID$WAY"></a><p class="ftr-about">CPA-сеть для media buyers: iGaming и&nbsp;betting офферы, персональный affiliate-менеджер.</p></div>
     <div><h4>Партнёрам</h4><ul><li>${A('aff')}</li><li><a href="${JOIN}">Стать партнёром</a></li><li>${A('faq')}</li></ul></div>
-    <div><h4>Агентство</h4><ul><li>${A('about')}</li><li>${A('team')}</li><li>${A('careers')}</li><li>${A('media')}</li></ul></div>
-    <div><h4>Связь</h4><ul><li>${A('adv')}</li><li><a href="${BS_ROOT}brand/">Трафик на&nbsp;бренд</a></li><li>${A('contacts')}</li><li>${ext(CFG.links.telegramChannel, 'Telegram-канал')}</li></ul></div></div>
+    <div><h4>Агентство</h4><ul><li>${A('about')}</li><li>${A('team')}</li></ul></div>
+    <div><h4>Связь</h4><ul><li>${A('adv')}</li><li>${A('contacts')}</li><li>${ext(CFG.links.telegramChannel, 'Telegram-канал')}</li></ul></div></div>
   <div class="fine"><span>© ${new Date().getFullYear()} BidSway. Все операции засекречены, кроме выплат.</span>
     <span class="legal"><a href="${BS_ROOT}privacy/">Политика конфиденциальности</a><a href="${BS_ROOT}terms/">Условия</a><a href="${BS_ROOT}cookies/">Cookies</a></span></div>
 </div></footer>`;

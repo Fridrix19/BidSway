@@ -10,8 +10,7 @@ $('#tf').innerHTML = `<button type="button" data-f="all" aria-pressed="true">В�
 $('#roster').innerHTML = TEAM.map((t, i) => `<article class="ag${t.id === 'chief' ? ' boss' : ''}" data-id="${t.id}" data-d="${t.d}">
   <div class="ph"><img src="${t.img}" alt=""></div>
   <div class="lab"><span>${no(i)} · ${DEPTS[t.d]}</span><b>${t.code}</b><em>${t.role}</em></div>
-  <a href="#${t.id}" aria-label="Досье: ${t.code}, ${t.role}"></a></article>`).join('')
-  + `<a class="ag-open" href="${BS_ROOT}careers/"><span class="q">?</span><div><span>Агент № ${String(TEAM.length + 1).padStart(3, '0')} · вакансия</span><b>Здесь можете быть вы</b><em>Открытые вакансии →</em></div></a>`;
+  <a href="#${t.id}" aria-label="Досье: ${t.code}, ${t.role}"></a></article>`).join('');
 
 function filter(f) {
   const cards = $$('.ag'), before = new Map(cards.map(c => [c, c.hidden ? null : c.getBoundingClientRect()]));
