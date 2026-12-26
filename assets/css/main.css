@@ -68,6 +68,7 @@ body { background: var(--bg) url(../img/crumple.jpg) center top / 1400px auto re
 .hero h1 span:nth-child(2) { animation-delay: .12s; color: var(--cream); text-shadow: 5px 5px 0 var(--red); }
 @keyframes in { to { opacity: 1; transform: none; } }
 .hero aside { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-top: 28px; font: 500 17px/1.55 var(--text); opacity: 0; animation: in .6s .4s forwards; }
+@media (prefers-reduced-motion: reduce) { .hero h1 span, .hero aside { opacity: 1; transform: none; } }
 .hero aside p { margin: 0; max-width: 520px; } .hero aside .acts { display: flex; gap: 24px; align-items: center; }
 .hero aside b { display: block; font: 800 20px var(--cond); text-transform: uppercase; color: var(--red); letter-spacing: .03em; margin-bottom: 10px; }
 .hero aside .alt { display: inline-block; font: 800 16px var(--cond); text-transform: uppercase; letter-spacing: .04em; color: var(--cream); }
